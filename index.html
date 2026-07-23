@@ -12,21 +12,25 @@
   #app{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1b2430;}
   #stage{position:relative;width:100%;max-width:min(100vw, calc(100vh * 16 / 9));aspect-ratio:16/9;}
   canvas{display:block;width:100%;height:100%;border-radius:10px;background:#7ec8ff;}
+  svg{overflow:visible;}
   /* ---------- HUD ---------- */
-  #hud{position:absolute;top:0;left:0;right:0;display:none;align-items:center;gap:10px;
+  #hud{position:absolute;top:0;left:0;right:0;display:none;align-items:center;gap:12px;
     padding:8px 12px;pointer-events:none;font-size:clamp(14px,2.6vmin,22px);color:#fff;
     text-shadow:0 2px 3px rgba(0,0,0,.45);}
   #hud .grow{flex:1;text-align:center;font-weight:bold;letter-spacing:.5px;}
+  #hud svg{width:1.15em;height:1.15em;vertical-align:-0.18em;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));}
   #hud button{pointer-events:auto;font-size:inherit;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.5);
-    border-radius:12px;padding:2px 10px;cursor:pointer;font-family:inherit;}
+    border-radius:12px;padding:3px 10px 1px;cursor:pointer;font-family:inherit;line-height:1;}
   #hud button:active{transform:scale(.94);}
+  #hud button svg{width:1.2em;height:1.2em;vertical-align:-0.22em;fill:#fff;}
   /* ---------- Touch controls ---------- */
   #touch{position:absolute;inset:auto 0 0 0;display:none;justify-content:space-between;
     padding:0 3vmin 3vmin;pointer-events:none;}
   #touch .pad{display:flex;gap:3vmin;}
   #touch button{pointer-events:auto;width:13vmin;height:13vmin;max-width:92px;max-height:92px;border-radius:50%;
     border:3px solid rgba(255,255,255,.7);background:rgba(0,0,0,.30);color:#fff;
-    font-size:6vmin;touch-action:none;cursor:pointer;}
+    touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  #touch button svg{width:55%;height:55%;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
   #touch button:active{background:rgba(255,255,255,.35);}
   body.show-touch #touch{display:flex;}
   /* ---------- Overlays ---------- */
@@ -34,13 +38,13 @@
     background:rgba(20,25,40,.55);border-radius:10px;z-index:5;}
   #overlay.show{display:flex;}
   .card{background:var(--paper);color:var(--ink);border-radius:24px;border:5px solid #e8b04b;
-    box-shadow:0 14px 40px rgba(0,0,0,.5);padding:3.2vmin 4vmin;max-width:86%;max-height:90%;overflow-y:auto;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);padding:3vmin 4vmin;max-width:86%;max-height:92%;overflow-y:auto;
     text-align:center;animation:pop .35s cubic-bezier(.34,1.56,.64,1);}
   @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
   .card h1{margin:.1em 0;font-size:clamp(26px,7vmin,54px);color:var(--accent);
     text-shadow:2px 3px 0 #ffd9a0;letter-spacing:1px;}
   .card h2{margin:.2em 0;font-size:clamp(20px,4.5vmin,34px);color:#d35400;}
-  .card p{font-size:clamp(15px,3vmin,22px);line-height:1.45;margin:.6em 0;}
+  .card p{font-size:clamp(15px,2.9vmin,22px);line-height:1.45;margin:.6em 0;}
   .card .hint{font-size:clamp(12px,2.2vmin,16px);opacity:.75;}
   .card button{display:block;width:100%;margin:1.2vmin auto;padding:1.6vmin 2.5vmin;font-family:inherit;
     font-size:clamp(16px,3.2vmin,24px);border-radius:16px;border:0;cursor:pointer;color:#fff;
@@ -48,26 +52,33 @@
   .card button.alt{background:linear-gradient(#6fc3ff,#3d8bfd);box-shadow:0 4px 0 #1b5fbd;}
   .card button.subtle{background:linear-gradient(#b8c0c8,#8a959e);box-shadow:0 4px 0 #5c666e;font-size:clamp(13px,2.4vmin,18px);width:auto;padding:1vmin 3vmin;}
   .card button:active{transform:translateY(3px);box-shadow:none;}
-  .bigmoji{font-size:clamp(50px,13vmin,110px);line-height:1.1;margin:0;}
+  .card button svg{width:1em;height:1em;vertical-align:-0.12em;fill:currentColor;margin-right:.3em;}
+  .title-roll{width:clamp(70px,16vmin,130px);height:auto;margin:0 auto;display:block;
+    animation:rollIn 1.1s cubic-bezier(.34,1.3,.64,1);}
+  @keyframes rollIn{from{transform:translateX(-32vmin) rotate(-540deg);}to{transform:translateX(0) rotate(0);}}
   /* prize reveal */
-  .bag{font-size:clamp(60px,15vmin,120px);animation:wiggle 1s ease-in-out infinite;margin:0;}
+  .bag-art{width:clamp(70px,15vmin,120px);height:auto;animation:wiggle 1s ease-in-out infinite;}
   @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-  .paper{width:clamp(130px,26vmin,200px);margin:1vmin auto;background:#fff;border:3px dashed #c9a227;
-    border-radius:14px;padding:2vmin 1vmin;box-shadow:0 8px 18px rgba(0,0,0,.25);
+  .paper{width:clamp(140px,27vmin,210px);margin:1vmin auto;background:#fff;border:3px dashed #c9a227;
+    border-radius:14px;padding:1.6vmin 1vmin;box-shadow:0 8px 18px rgba(0,0,0,.25);
     animation:slideout .9s .5s cubic-bezier(.34,1.56,.64,1) backwards;}
   @keyframes slideout{from{transform:translateY(90px) scale(.3);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-  .paper .pmoji{font-size:clamp(46px,11vmin,90px);animation:shine 1.6s ease-in-out infinite;}
-  @keyframes shine{0%,100%{filter:drop-shadow(0 0 4px gold)}50%{filter:drop-shadow(0 0 16px gold)}}
+  .paper .prize-art{width:70%;height:auto;animation:shine 1.6s ease-in-out infinite;}
+  @keyframes shine{0%,100%{filter:drop-shadow(0 0 4px gold)}50%{filter:drop-shadow(0 0 14px gold)}}
   .paper .pname{font-weight:bold;font-size:clamp(15px,3vmin,22px);color:#b06f00;}
   /* backpack grid */
-  .packgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vmin;margin:1.5vmin 0;}
-  .slot{background:#fff;border:3px solid #e0c68a;border-radius:14px;padding:1.2vmin .5vmin;min-width:0;}
-  .slot .pmoji{font-size:clamp(28px,6.5vmin,52px);}
-  .slot .pname{font-size:clamp(10px,1.9vmin,14px);font-weight:bold;color:#8a5a00;}
-  .slot.empty{opacity:.45;filter:grayscale(1);}
+  .packgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vmin;margin:1.5vmin 0;}
+  .slot{background:#fff;border:3px solid #e0c68a;border-radius:14px;padding:1vmin .5vmin;min-width:0;}
+  .slot .prize-art{width:64%;height:auto;display:block;margin:0 auto;}
+  .slot .pname{font-size:clamp(9px,1.8vmin,13px);font-weight:bold;color:#8a5a00;}
+  .slot.empty{opacity:.4;filter:grayscale(1);}
+  .slot.empty .q{font-size:clamp(24px,5vmin,40px);color:#999;line-height:1.6;font-weight:bold;}
+  /* cutscene */
+  .scene{width:min(64vmin,86vw);max-width:560px;border-radius:14px;border:4px solid #caa24d;
+    display:block;margin:0 auto 1vmin;background:#000;}
+  /* level banner */
   .portrait-only{display:none;color:#3d8bfd;font-weight:bold;}
   @media (orientation:portrait){.portrait-only{display:block;}}
-  /* level banner */
   #banner{position:absolute;top:16%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;
     font-size:clamp(24px,6vmin,52px);font-weight:bold;color:#fff;z-index:4;
     text-shadow:0 3px 0 rgba(0,0,0,.4),0 0 22px rgba(255,220,120,.9);transition:opacity .4s;}
@@ -77,20 +88,20 @@
   <div id="stage">
     <canvas id="cv" width="960" height="540"></canvas>
     <div id="hud">
-      <span id="hearts">❤️❤️❤️</span>
-      <span id="riceHud">🍚 0</span>
+      <span id="hearts"></span>
+      <span id="riceHud"></span>
       <span class="grow" id="lvlName"></span>
-      <button id="hud-pack" title="Prize Backpack">🎒</button>
-      <button id="hud-mute" title="Sound">🔊</button>
+      <button id="hud-pack" title="Prize Backpack"></button>
+      <button id="hud-mute" title="Sound"></button>
     </div>
     <div id="banner"></div>
     <div id="touch">
       <div class="pad">
-        <button id="t-left">⬅️</button>
-        <button id="t-right">➡️</button>
+        <button id="t-left"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20"/></svg></button>
+        <button id="t-right"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20"/></svg></button>
       </div>
       <div class="pad">
-        <button id="t-jump">⬆️</button>
+        <button id="t-jump"><svg viewBox="0 0 24 24"><path d="M4 15 L12 7 L20 15"/></svg></button>
       </div>
     </div>
     <div id="overlay"></div>
@@ -139,41 +150,264 @@ var sfx={
   check:function(){tone(660,660,0.1,'triangle',0.1); setTimeout(function(){tone(990,990,0.16,'triangle',0.1);},90);},
   fanfare:function(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){tone(f,f,0.2,'triangle',0.11);},i*130);});},
   click:function(){tone(620,620,0.06,'square',0.05);},
-  bossHit:function(){tone(180,60,0.3,'sawtooth',0.15);}
+  bossHit:function(){tone(180,60,0.3,'sawtooth',0.15);},
+  throwF:function(){tone(760,240,0.18,'sine',0.09);},
+  alert:function(){tone(440,880,0.12,'square',0.08);}
 };
 
-// ============================== PRIZES / STORY ==============================
+// ============================== SVG ART (icons, prizes, characters) ==============================
+function icon(n){
+  var p={
+    play:'<path d="M7 4 L20 12 L7 20 Z"/>',
+    pack:'<path d="M9 7 V5.5 a3 3 0 0 1 6 0 V7 h1.5 a3.5 3.5 0 0 1 3.5 3.5 V17 a3.5 3.5 0 0 1 -3.5 3.5 h-9 A3.5 3.5 0 0 1 4 17 v-6.5 A3.5 3.5 0 0 1 7.5 7 Z M9 13 h6 v3.4 h-6 Z" fill-rule="evenodd"/>',
+    heart:'<path d="M12 21 C5.4 15.4 2 11.4 2 7.8 A4.6 4.6 0 0 1 12 5.4 A4.6 4.6 0 0 1 22 7.8 C22 11.4 18.6 15.4 12 21 Z"/>',
+    heartEmpty:'<path d="M12 21 C5.4 15.4 2 11.4 2 7.8 A4.6 4.6 0 0 1 12 5.4 A4.6 4.6 0 0 1 22 7.8 C22 11.4 18.6 15.4 12 21 Z" fill="rgba(255,255,255,.25)" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/>',
+    rice:'<path d="M3 12 h18 A9 8 0 0 1 3 12 Z"/><ellipse cx="8.5" cy="9" rx="2.4" ry="1.5"/><ellipse cx="13" cy="7.4" rx="2.4" ry="1.5"/><ellipse cx="16.8" cy="9.6" rx="2.2" ry="1.4"/>',
+    sndOn:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5 Z"/><path d="M15.5 8.5 a5 5 0 0 1 0 7 M18 6 a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    sndOff:'<path d="M4 9.5 v5 h3.5 L13 19 V5 L7.5 9.5 Z"/><path d="M16 9.5 l5 5 M21 9.5 l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    redo:'<path d="M12 5 a7 7 0 1 0 7 7 h-2.4 a4.6 4.6 0 1 1 -4.6 -4.6 V10 l5 -3.5 L12 3 Z"/>',
+    home:'<path d="M12 4 L3 12 h2.5 v7 h5 v-4.5 h3 V19 h5 v-7 H21 Z"/>',
+    close:'<path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>',
+    next:'<path d="M9 4 L17 12 L9 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    muscle:'<path d="M6 18 C4 12 5 6 8 5 l2.5 1.5 L9.5 10 c3-2 8-1.6 9.5 2.2 1.2 3.2-1 5.8-5 5.8 Z"/>',
+    rotate:'<rect x="7" y="3" width="10" height="18" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12 a9.5 9.5 0 0 1 4 -7.5 M21.5 12 a9.5 9.5 0 0 1 -4 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+  }[n]||'';
+  return '<svg viewBox="0 0 24 24" fill="currentColor">'+p+'</svg>';
+}
+function prizeSVG(id){
+  var s='<svg viewBox="0 0 120 120" class="prize-art">';
+  switch(id){
+    case 'beach':
+      s+='<circle cx="60" cy="60" r="44" fill="#fff2dd" opacity=".55"/>'
+       +'<path d="M60 92 L30 56 A40 34 0 0 1 90 56 Z" fill="#f6d7ae" stroke="#c99a63" stroke-width="4" stroke-linejoin="round"/>'
+       +'<path d="M60 92 L44 48 M60 92 L60 42 M60 92 L76 48" stroke="#c99a63" stroke-width="3"/>'
+       +'<ellipse cx="60" cy="92" rx="11" ry="6" fill="#e8b87f"/>';
+      break;
+    case 'wasabi':
+      s+='<circle cx="60" cy="60" r="42" fill="#d9f2c8" opacity=".6"/>'
+       +'<polygon points="60,18 71,46 101,46 77,64 86,94 60,76 34,94 43,64 19,46 49,46" fill="#7ac74f" stroke="#4e8a2e" stroke-width="4" stroke-linejoin="round"/>'
+       +'<circle cx="60" cy="56" r="7" fill="#eaffdd"/>';
+      break;
+    case 'soy':
+      s+='<g transform="rotate(32 60 58)"><ellipse cx="60" cy="54" rx="15" ry="42" fill="#ffa45c" stroke="#d97b2f" stroke-width="4"/>'
+       +'<line x1="60" y1="18" x2="60" y2="90" stroke="#fff" stroke-width="3" opacity=".8"/></g>'
+       +'<path d="M16 100 Q32 88 48 100 T80 100 T112 100" stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round"/>';
+      break;
+    case 'ginger':
+      s+='<g stroke="#e677a8" stroke-width="3">'
+       +'<ellipse cx="60" cy="36" rx="13" ry="21" fill="#ffa8cd"/>'
+       +'<ellipse cx="60" cy="36" rx="13" ry="21" fill="#ffa8cd" transform="rotate(72 60 60)"/>'
+       +'<ellipse cx="60" cy="36" rx="13" ry="21" fill="#ffa8cd" transform="rotate(144 60 60)"/>'
+       +'<ellipse cx="60" cy="36" rx="13" ry="21" fill="#ffa8cd" transform="rotate(216 60 60)"/>'
+       +'<ellipse cx="60" cy="36" rx="13" ry="21" fill="#ffa8cd" transform="rotate(288 60 60)"/></g>'
+       +'<circle cx="60" cy="60" r="12" fill="#ffd166" stroke="#e6a23c" stroke-width="3"/>';
+      break;
+    case 'tempura':
+      s+='<path d="M76 24 A34 34 0 1 1 38 82" stroke="#ff8c69" stroke-width="22" fill="none" stroke-linecap="round"/>'
+       +'<path d="M62 30 A24 24 0 1 1 44 74" stroke="#e06a45" stroke-width="3" fill="none" opacity=".7"/>'
+       +'<path d="M36 86 L18 76 L30 98 Z" fill="#ff8c69" stroke="#e06a45" stroke-width="3" stroke-linejoin="round"/>'
+       +'<circle cx="78" cy="27" r="3.4" fill="#3a2620"/>';
+      break;
+    case 'rice':
+      s+='<path d="M60 24 Q90 66 85 90 Q60 102 35 90 Q30 66 60 24 Z" fill="#fffdf5" stroke="#c9d8e0" stroke-width="4"/>'
+       +'<path d="M46 42 Q60 26 74 42 Q66 34 60 35 Q54 34 46 42 Z" fill="#dff0fa"/>'
+       +'<rect x="47" y="74" width="26" height="20" rx="4" fill="#2b2b2b"/>'
+       +'<circle cx="50" cy="58" r="2" fill="#d9c48e"/><circle cx="66" cy="52" r="2" fill="#d9c48e"/><circle cx="60" cy="66" r="2" fill="#d9c48e"/>';
+      break;
+    case 'miso':
+      s+='<ellipse cx="60" cy="60" rx="38" ry="11" fill="#d96a4a"/>'
+       +'<path d="M22 60 Q60 76 98 60 L90 88 Q60 102 30 88 Z" fill="#b3452e" stroke="#7a2e1e" stroke-width="4"/>'
+       +'<path d="M48 46 Q42 34 48 22 M70 48 Q76 36 70 24" stroke="#cfd8dc" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>';
+      break;
+    case 'freezer':
+      s+='<g stroke="#8fd0f0" stroke-width="5" stroke-linecap="round">'
+       +'<path d="M60 18 V102 M24 39 L96 81 M96 39 L24 81"/>'
+       +'<path d="M60 30 L52 22 M60 30 L68 22 M60 90 L52 98 M60 90 L68 98"/>'
+       +'<path d="M34 45 L24 43 M34 45 L32 35 M86 75 L96 77 M86 75 L88 85"/>'
+       +'<path d="M86 45 L96 43 M86 45 L88 35 M34 75 L24 77 M34 75 L32 85"/></g>'
+       +'<circle cx="60" cy="60" r="8" fill="#d6f0fb" stroke="#8fd0f0" stroke-width="3"/>';
+      break;
+    case 'rooftops':
+      s+='<circle cx="60" cy="62" r="40" fill="#ffd166" opacity=".25"/>'
+       +'<rect x="46" y="18" width="28" height="9" rx="3" fill="#e6a23c"/>'
+       +'<ellipse cx="60" cy="60" rx="27" ry="35" fill="#ff5e5e" stroke="#c0392b" stroke-width="4"/>'
+       +'<path d="M46 30 Q40 60 46 90 M60 26 V95 M74 30 Q80 60 74 90" stroke="#c0392b" stroke-width="2.4" fill="none" opacity=".7"/>'
+       +'<rect x="48" y="93" width="24" height="8" rx="3" fill="#e6a23c"/>'
+       +'<line x1="60" y1="101" x2="60" y2="112" stroke="#e6a23c" stroke-width="3"/>';
+      break;
+    case 'dining':
+      s+='<path d="M34 74 Q34 38 60 38 Q86 38 86 74 Z" fill="#cfd8dc" stroke="#90a4ae" stroke-width="4"/>'
+       +'<rect x="26" y="74" width="68" height="11" rx="5.5" fill="#90a4ae"/>'
+       +'<circle cx="60" cy="32" r="6" fill="#90a4ae"/>'
+       +'<path d="M44 50 Q48 42 56 42" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>';
+      break;
+    case 'kitchen':
+      s+='<circle cx="42" cy="46" r="16" fill="#fff" stroke="#d5cfc5" stroke-width="3"/>'
+       +'<circle cx="78" cy="46" r="16" fill="#fff" stroke="#d5cfc5" stroke-width="3"/>'
+       +'<circle cx="60" cy="38" r="19" fill="#fff" stroke="#d5cfc5" stroke-width="3"/>'
+       +'<rect x="40" y="52" width="40" height="28" rx="5" fill="#fff" stroke="#d5cfc5" stroke-width="3"/>'
+       +'<rect x="40" y="72" width="40" height="10" rx="4" fill="#e8e2d8"/>';
+      break;
+    case 'golden':
+      s+='<circle cx="60" cy="60" r="44" fill="#fff3c4" opacity=".6"/>'
+       +'<path d="M34 98 L72 24" stroke="#e6b422" stroke-width="9" stroke-linecap="round"/>'
+       +'<path d="M52 100 L88 28" stroke="#ffd75e" stroke-width="9" stroke-linecap="round"/>'
+       +'<path d="M40 84 q6 -4 12 1" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>'
+       +'<path d="M88 20 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#fff" stroke="#e6b422" stroke-width="2"/>'
+       +'<path d="M28 60 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#fff" stroke="#e6b422" stroke-width="1.6"/>';
+      break;
+  }
+  return s+'</svg>';
+}
+function svgMakiFace(mood){
+  var f='<g fill="#fff"><circle cx="-6" cy="-5.5" r="5.4"/><circle cx="7" cy="-5.5" r="5.4"/></g>'
+   +'<g fill="#222"><circle cx="-5" cy="-5.5" r="2.5"/><circle cx="8" cy="-5.5" r="2.5"/></g>';
+  if(mood==='determined')f+='<path d="M-11 -12 L-1 -9 M12 -12 L2 -9" stroke="#222" stroke-width="2" stroke-linecap="round"/>';
+  f+='<path d="M-4 4 Q1 9 6 4" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+   +'<g fill="rgba(255,120,120,.55)"><circle cx="-13" cy="1.5" r="3"/><circle cx="15" cy="1.5" r="3"/></g>';
+  return f;
+}
+function svgMaki(x,y,s,mood){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'
+   +'<ellipse cx="0" cy="27" rx="21" ry="5" fill="rgba(0,0,0,.2)"/>'
+   +'<circle r="24" fill="#2b2b2b"/><path d="M24 -5 A24 24 0 0 1 24 5 L18.5 3.8 A18.5 18.5 0 0 0 18.5 -3.8 Z" fill="#131313"/>'
+   +'<circle r="18.5" fill="#fffdf5"/>'
+   +'<g fill="#d9c48e"><ellipse cx="12" cy="-9" rx="2.6" ry="1.5" transform="rotate(-35 12 -9)"/><ellipse cx="-13" cy="8" rx="2.6" ry="1.5" transform="rotate(30 -13 8)"/><ellipse cx="2" cy="15" rx="2.6" ry="1.5"/></g>'
+   +'<circle cx="4.5" cy="-4" r="5.5" fill="#ff8c69"/><circle cx="-7" cy="3.5" r="4.4" fill="#57a05a"/><circle cx="2.5" cy="8" r="4" fill="#ffd166"/>'
+   +svgMakiFace(mood)
+   +'</g>';
+}
+function svgGobble(x,y,s,mood){
+  var g='<g transform="translate('+x+' '+y+') scale('+s+')">'
+   +'<ellipse cx="0" cy="34" rx="30" ry="6" fill="rgba(0,0,0,.2)"/>';
+  if(mood==='dizzy'){
+    g+='<rect x="-13" y="16" width="10" height="16" rx="4" fill="#31507d" transform="rotate(-18 -8 24)"/>'
+     +'<rect x="3" y="16" width="10" height="16" rx="4" fill="#31507d" transform="rotate(14 8 24)"/>';
+  }else{
+    g+='<rect x="-13" y="14" width="10" height="20" rx="4" fill="#31507d"/><rect x="3" y="14" width="10" height="20" rx="4" fill="#31507d"/>';
+  }
+  g+='<rect x="-20" y="-24" width="40" height="42" rx="10" fill="#c0392b"/>'
+   +'<rect x="-13" y="-19" width="26" height="30" rx="5" fill="#fff"/>'
+   +'<circle cx="0" cy="-40" r="15" fill="#f1c27d"/>';
+  if(mood==='dizzy'){
+    g+='<path d="M-8 -44 l4 4 m0 -4 l-4 4 M4 -44 l4 4 m0 -4 l-4 4" stroke="#222" stroke-width="2" stroke-linecap="round"/>'
+     +'<circle cx="-1" cy="-33" r="3.4" fill="#222"/>'
+     +'<g fill="#ffd166" stroke="#e6a23c"><path d="M-16 -62 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2 Z"/><path d="M14 -66 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2 Z"/></g>';
+  }else if(mood==='sad'){
+    g+='<g fill="#222"><circle cx="-5" cy="-42" r="2.6"/><circle cx="5" cy="-42" r="2.6"/></g>'
+     +'<path d="M-9 -48 l6 3 M9 -48 l-6 3" stroke="#222" stroke-width="2" stroke-linecap="round"/>'
+     +'<path d="M-5 -32 Q0 -36 5 -32" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  }else{ // happy
+    g+='<path d="M-8 -42 q3 -3 6 0 M2 -42 q3 -3 6 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+     +'<path d="M-6 -34 Q0 -27 6 -34" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+     +'<g fill="rgba(255,120,120,.5)"><circle cx="-11" cy="-36" r="2.6"/><circle cx="11" cy="-36" r="2.6"/></g>';
+  }
+  if(mood!=='happy'){ // chef hat (he retires it in the happy ending)
+    g+='<rect x="-11" y="-58" width="22" height="8" rx="3" fill="#fff"/>'
+     +'<circle cx="-6" cy="-60" r="7" fill="#fff"/><circle cx="1" cy="-63" r="8" fill="#fff"/><circle cx="8" cy="-60" r="7" fill="#fff"/>'
+     +'<rect x="-11" y="-53" width="22" height="4" fill="#c0392b"/>';
+  }else{
+    g+='<path d="M-14 -50 h28 v6 h-28 Z" fill="#e6a23c"/><circle cx="0" cy="-52" r="3" fill="#fff"/>';
+  }
+  return g+'</g>';
+}
+function sceneSVG(n){
+  var s='<svg viewBox="0 0 320 180" class="scene">';
+  if(n===0||n===1){ // the Grand Kitchen
+    s+='<rect width="320" height="132" fill="#5b6570"/><rect y="132" width="320" height="48" fill="#7d3025"/>'
+     +'<rect y="128" width="320" height="6" fill="#5e241c"/>'
+     +'<line x1="262" y1="0" x2="262" y2="34" stroke="#333" stroke-width="3"/><rect x="242" y="34" width="40" height="22" rx="5" fill="#95a5a6"/>'
+     +'<rect x="20" y="52" width="70" height="7" rx="3" fill="#4a525c"/><rect x="28" y="30" width="12" height="22" rx="3" fill="#c0392b"/><rect x="48" y="26" width="12" height="26" rx="3" fill="#27ae60"/><rect x="66" y="34" width="11" height="18" rx="3" fill="#f39c12"/>'
+     +'<path d="M250 20 q6 -8 0 -16" stroke="rgba(255,255,255,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    if(n===0){
+      s+=svgGobble(225,118,1.05,'dizzy')+svgMaki(85,138,0.95,'determined');
+    }else{
+      s+=svgGobble(225,114,1.05,'sad')+svgMaki(103,138,0.95,'happy')
+       +'<g transform="translate(134 118) rotate(12)"><rect x="-11" y="-14" width="22" height="28" rx="3" fill="#fffdf0" stroke="#c9a227" stroke-width="2"/><path d="M-6 -7 h12 M-6 -1 h12 M-6 5 h8" stroke="#b0a583" stroke-width="1.6"/></g>';
+    }
+  }else if(n===2){ // the Sushi Shrine
+    s+='<defs><linearGradient id="shr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffb7dc"/></linearGradient></defs>'
+     +'<rect width="320" height="180" fill="url(#shr)"/>'
+     +'<circle cx="160" cy="74" r="46" fill="#fff3c4" opacity=".8"/>'
+     +'<g stroke="#ffe9a8" stroke-width="5" opacity=".8"><line x1="160" y1="74" x2="160" y2="6"/><line x1="160" y1="74" x2="228" y2="30"/><line x1="160" y1="74" x2="92" y2="30"/><line x1="160" y1="74" x2="250" y2="74"/><line x1="160" y1="74" x2="70" y2="74"/></g>'
+     +'<path d="M0 180 Q80 128 180 168 L180 180 Z" fill="#8fd98a"/><path d="M140 180 Q240 124 320 164 L320 180 Z" fill="#6fbf6a"/>'
+     +'<rect x="118" y="120" width="84" height="12" rx="3" fill="#e8ddc8"/><rect x="128" y="106" width="64" height="14" rx="3" fill="#f2ead8"/><rect x="140" y="94" width="40" height="12" rx="3" fill="#faf4e4"/>'
+     +'<path d="M150 92 L166 44" stroke="#e6b422" stroke-width="5" stroke-linecap="round"/>'
+     +'<path d="M162 93 L182 48" stroke="#ffd75e" stroke-width="5" stroke-linecap="round"/>'
+     +'<g fill="#ffa8cd"><circle cx="60" cy="40" r="4"/><circle cx="270" cy="52" r="4"/><circle cx="40" cy="100" r="3"/><circle cx="290" cy="112" r="3"/><circle cx="104" cy="20" r="3"/></g>'
+     +svgMaki(70,148,0.8,'happy');
+  }else{ // Gobble's Noodles — grand opening
+    s+='<rect width="320" height="180" fill="#2c2a52"/>'
+     +'<circle cx="285" cy="26" r="14" fill="#fff3c4"/><circle cx="279" cy="22" r="12" fill="#2c2a52"/>'
+     +'<circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="90" cy="16" r="1.6" fill="#fff"/><circle cx="140" cy="34" r="2" fill="#fff"/><circle cx="230" cy="18" r="1.6" fill="#fff"/>'
+     +'<rect x="46" y="52" width="228" height="128" fill="#8a5a2b"/>'
+     +'<rect x="46" y="52" width="228" height="18" fill="#6b4423"/>'
+     +'<g><rect x="58" y="70" width="204" height="26" rx="4" fill="#fffdf0"/><text x="160" y="89" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#b3452e">GOBBLE\'S NOODLES</text></g>'
+     +'<rect x="70" y="106" width="84" height="60" rx="6" fill="#ffd97a"/>'
+     +svgGobble(112,150,0.62,'happy')
+     +'<rect x="196" y="112" width="10" height="20" rx="3" fill="#e6a23c"/><ellipse cx="201" cy="122" rx="9" ry="13" fill="#ff5e5e"/>'
+     +svgMaki(240,164,0.62,'happy')
+     +'<g transform="translate(280 156)"><ellipse cx="0" cy="8" rx="13" ry="6" fill="#fffdf5"/><rect x="-8" y="-4" width="16" height="10" rx="4" fill="#ffd166"/></g>'
+     +'<g transform="translate(180 162)"><circle cx="0" cy="-10" r="6" fill="#f1c27d"/><rect x="-5" y="-4" width="10" height="14" rx="3" fill="#6fc3ff"/></g>'
+     +'<g fill="#ffa8cd"><circle cx="60" cy="44" r="2.4"/><circle cx="252" cy="40" r="2.4"/><circle cx="160" cy="14" r="2"/></g>'
+     +'<g fill="#7ac74f"><circle cx="110" cy="30" r="2"/><circle cx="200" cy="46" r="2"/></g>';
+  }
+  return s+'</svg>';
+}
+var TITLE_ART='<svg viewBox="-34 -34 68 68" class="title-roll">'+
+  '<circle r="24" fill="#2b2b2b"/><path d="M24 -5 A24 24 0 0 1 24 5 L18.5 3.8 A18.5 18.5 0 0 0 18.5 -3.8 Z" fill="#131313"/>'+
+  '<circle r="18.5" fill="#fffdf5"/>'+
+  '<g fill="#d9c48e"><ellipse cx="12" cy="-9" rx="2.6" ry="1.5" transform="rotate(-35 12 -9)"/><ellipse cx="-13" cy="8" rx="2.6" ry="1.5" transform="rotate(30 -13 8)"/><ellipse cx="2" cy="15" rx="2.6" ry="1.5"/><ellipse cx="-6" cy="-13" rx="2.6" ry="1.5" transform="rotate(60 -6 -13)"/></g>'+
+  '<circle cx="4.5" cy="-4" r="5.5" fill="#ff8c69"/><circle cx="-7" cy="3.5" r="4.4" fill="#57a05a"/><circle cx="2.5" cy="8" r="4" fill="#ffd166"/><circle cx="-4" cy="-8.5" r="3.8" fill="#a3c26a"/>'+
+  svgMakiFace('happy')+'</svg>';
+var BAG_ART='<svg viewBox="0 0 120 120" class="bag-art">'+
+  '<path d="M30 104 Q20 56 46 44 L74 44 Q100 56 90 104 Z" fill="#a4653a" stroke="#6b3a1e" stroke-width="4" stroke-linejoin="round"/>'+
+  '<rect x="42" y="36" width="36" height="12" rx="6" fill="#ffd700" stroke="#c9a227" stroke-width="3"/>'+
+  '<circle cx="47" cy="30" r="7" fill="#8a5a2b"/><circle cx="73" cy="30" r="7" fill="#8a5a2b"/>'+
+  '<text x="60" y="86" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="bold" fill="#ffd700">?</text></svg>';
+
+// ============================== NAMES / PRIZES / STORY ==============================
 var NAMES={beach:'Bamboo Beach', wasabi:'Wasabi Cave', soy:'Soy Sauce River', ginger:'Ginger Garden',
-  tempura:'Tempura Town', rice:'Rice Mountain', miso:'Miso Marsh', kitchen:"Chef's Kitchen"};
-var PRIZE_ORDER=['beach','wasabi','soy','ginger','tempura','rice','miso','kitchen'];
+  tempura:'Tempura Town', rice:'Rice Mountain', miso:'Miso Marsh', freezer:'The Freezer',
+  rooftops:'Noodle Bar Rooftops', dining:'The Grand Dining Hall', kitchen:"Chef's Kitchen"};
+var PRIZE_ORDER=['beach','wasabi','soy','ginger','tempura','rice','miso','freezer','rooftops','dining','kitchen','golden'];
 var PRIZES={
-  beach:{name:'Sunny Shell',emoji:'🐚'},
-  wasabi:{name:'Wasabi Star',emoji:'⭐'},
-  soy:{name:'Soy Surfer',emoji:'🏄'},
-  ginger:{name:'Ginger Blossom',emoji:'🌸'},
-  tempura:{name:'Crunchy Shrimp',emoji:'🍤'},
-  rice:{name:'Snowy Onigiri',emoji:'🍙'},
-  miso:{name:'Miso Buddy',emoji:'🍜'},
-  kitchen:{name:'GOLDEN CHOPSTICKS',emoji:'🥢'}
+  beach:{name:'Sunny Shell'}, wasabi:{name:'Wasabi Star'}, soy:{name:'Soy Surfboard'},
+  ginger:{name:'Ginger Blossom'}, tempura:{name:'Crunchy Shrimp'}, rice:{name:'Snowy Onigiri'},
+  miso:{name:'Miso Bowl'}, freezer:{name:'Ice Crystal'}, rooftops:{name:'Paper Lantern'},
+  dining:{name:'Silver Bell'}, kitchen:{name:"Gobble's Chef Hat"}, golden:{name:'Golden Chopsticks'}
 };
 var STORY={
-  intro:{text:"You are <b>MAKI</b>, the bravest little sushi roll in Sushi Land! 🍣<br><br>The sneaky <b>Hungry Humans</b> grabbed the <b>GOLDEN CHOPSTICKS</b> and ran away with them. Without the chopsticks, no sushi in Sushi Land is safe!<br><br>Roll fast, jump high, and bounce on those Hungry Humans to win them back!",
-    choices:[{label:"Let's roll! 🍣",level:'beach',cls:''}]},
-  beach:{text:"You rolled all the way across Bamboo Beach — nice moves, Maki! 🌴<br><br>Up ahead, the path splits in two. Which way do you go?",
-    choices:[{label:'🌶️ Sneak into Wasabi Cave',level:'wasabi',cls:''},{label:'🌊 Splash along Soy Sauce River',level:'soy',cls:'alt'}]},
-  wasabi:{text:"Whew, that cave was SPICY! 🌶️ Your eyes are still watering.<br><br>Outside, you smell sweet flowers down one road… and hear crunchy sizzling down the other. Which way?",
-    choices:[{label:'🌸 Stroll through Ginger Garden',level:'ginger',cls:''},{label:'🍤 Bounce into Tempura Town',level:'tempura',cls:'alt'}]},
-  soy:{text:"You surfed the Soy Sauce River like a champion! 🌊 A little salty, a lot of fun.<br><br>Now the road splits again. You smell flowers one way and hear crunchy sizzling the other way. Which way?",
-    choices:[{label:'🌸 Stroll through Ginger Garden',level:'ginger',cls:''},{label:'🍤 Bounce into Tempura Town',level:'tempura',cls:'alt'}]},
-  ginger:{text:"Ginger Garden smelled amaaaazing. 🌸 You even got a flower stuck on your nori!<br><br>The Golden Chopsticks are close — you can feel it! Two last roads lead toward the Chef's Kitchen…",
-    choices:[{label:'🍙 Climb Rice Mountain',level:'rice',cls:''},{label:'🫧 Squelch through Miso Marsh',level:'miso',cls:'alt'}]},
-  tempura:{text:"Tempura Town was crispy, crunchy chaos — and you rolled right through it! 🍤<br><br>The Golden Chopsticks are close — you can feel it! Two last roads lead toward the Chef's Kitchen…",
-    choices:[{label:'🍙 Climb Rice Mountain',level:'rice',cls:''},{label:'🫧 Squelch through Miso Marsh',level:'miso',cls:'alt'}]},
-  rice:{text:"From the tippy-top of Rice Mountain you can see it: the <b>CHEF'S KITCHEN</b>! 🏔️<br><br>Inside, the giant <b>Head Chef Gobble</b> is guarding the Golden Chopsticks. Time for the final level — bounce on his head THREE times to win!",
-    choices:[{label:"👨‍🍳 Into the Kitchen! FINAL LEVEL!",level:'kitchen',cls:''}]},
-  miso:{text:"You squelched and bubbled all the way through Miso Marsh — squish squish! 🫧<br><br>And there it is: the <b>CHEF'S KITCHEN</b>! Inside, the giant <b>Head Chef Gobble</b> is guarding the Golden Chopsticks. Bounce on his head THREE times to win!",
-    choices:[{label:"👨‍🍳 Into the Kitchen! FINAL LEVEL!",level:'kitchen',cls:''}]}
+  intro:{title:'The Story Begins…',text:"Sushi Land runs on a little bit of magic: the <b>GOLDEN CHOPSTICKS</b>, kept safe in the Sushi Shrine for a hundred years.<br><br>Last night, <b>Head Chef Gobble</b> and his Hungry Humans took them. Without the chopsticks, Sushi Land is turning grey and stale — one street at a time.<br><br><b>Maki</b>, the bravest little sushi roll in town, is going to get them back.",
+    choices:[{label:'Begin the Adventure',level:'beach',ic:'play'}]},
+  beach:{text:"At the end of Bamboo Beach, a clumsy chef dropped something… a <b>map</b>! It shows the way to Gobble's Grand Restaurant, far across Sushi Land.<br><br>There's a scribble in the corner: <i>\"watch out for the Net Kids!\"</i><br><br>Two roads lead onward. Which way, Maki?",
+    choices:[{label:'Sneak into Wasabi Cave',level:'wasabi'},{label:'Splash along Soy Sauce River',level:'soy',cls:'alt'}]},
+  wasabi:{text:"Through the Wasabi Cave — and your eyes are still watering!<br><br>On the cave wall someone painted a warning: <i>\"GOBBLE HIRED THE FORK TOSSERS.\"</i> Forks?! You'd better keep moving.<br><br>And something is bugging you… why would a famous chef need to <i>steal</i> magic anyway?",
+    choices:[{label:'Stroll through Ginger Garden',level:'ginger'},{label:'Bounce into Tempura Town',level:'tempura',cls:'alt'}]},
+  soy:{text:"You surfed the Soy Sauce River all the way down!<br><br>A fisherman roll waves at you: <i>\"Careful ahead — Gobble hired the Fork Tossers! And hurry… the river is turning grey upstream.\"</i><br><br>Something is bugging you… why would a famous chef need to <i>steal</i> magic anyway?",
+    choices:[{label:'Stroll through Ginger Garden',level:'ginger'},{label:'Bounce into Tempura Town',level:'tempura',cls:'alt'}]},
+  ginger:{text:"In Ginger Garden you meet <b>Elder Umeko</b>, the oldest onigiri in Sushi Land.<br><br><i>\"Gobble's restaurant has been empty for years,\"</i> she says sadly. <i>\"No customers. No friends. He believes the chopsticks will make his cooking magical. He is wrong — and Sushi Land is fading fast. Hurry, little roll… and beware the Chasers. They are QUICK.\"</i>",
+    choices:[{label:'Climb Rice Mountain',level:'rice'},{label:'Squelch through Miso Marsh',level:'miso',cls:'alt'}]},
+  tempura:{text:"Crispy, crunchy Tempura Town — you rolled right through it! By the fryers you meet <b>Elder Umeko</b>, the oldest onigiri in Sushi Land.<br><br><i>\"Gobble's restaurant has been empty for years. No customers. No friends. He believes the chopsticks will make his cooking magical. He is wrong — and Sushi Land is fading fast. Hurry, little roll… and beware the Chasers. They are QUICK.\"</i>",
+    choices:[{label:'Climb Rice Mountain',level:'rice'},{label:'Squelch through Miso Marsh',level:'miso',cls:'alt'}]},
+  rice:{text:"From the top of Rice Mountain you finally see it: <b>Gobble's Grand Restaurant</b>, glowing on the horizon.<br><br>Between you and its kitchen are the coldest room in Sushi Land… and the highest rooftops in town. Far below, the edges of the world already look grey as old porridge.<br><br>Hurry, Maki!",
+    choices:[{label:'Freeze through The Freezer',level:'freezer'},{label:'Leap the Noodle Bar Rooftops',level:'rooftops',cls:'alt'}]},
+  miso:{text:"You squelched and bubbled through Miso Marsh — and there it is at last: <b>Gobble's Grand Restaurant</b>, glowing on the horizon.<br><br>Between you and its kitchen are the coldest room in Sushi Land… and the highest rooftops in town. The marsh behind you is already turning grey.<br><br>Hurry, Maki!",
+    choices:[{label:'Freeze through The Freezer',level:'freezer'},{label:'Leap the Noodle Bar Rooftops',level:'rooftops',cls:'alt'}]},
+  freezer:{text:"B-r-r-r! You're through the Freezer and inside the Grand Restaurant's walls. Your nori has icicles on it.<br><br>Beyond the next doors waits the <b>Grand Dining Hall</b> — and every single one of Gobble's helpers, all lined up between you and the kitchen.",
+    choices:[{label:'March into the Dining Hall',level:'dining'}]},
+  rooftops:{text:"You leapt the rooftops under the moon and slipped inside the Grand Restaurant through a window.<br><br>Beyond the next doors waits the <b>Grand Dining Hall</b> — and every single one of Gobble's helpers, all lined up between you and the kitchen.",
+    choices:[{label:'March into the Dining Hall',level:'dining'}]},
+  dining:{text:"The Dining Hall is behind you.<br><br>Through the round window in the kitchen door you can see them: the <b>GOLDEN CHOPSTICKS</b>, glowing on the counter… right beside a very large chef with a very large fork.<br><br>Take a deep breath, little roll. It's time.",
+    choices:[{label:'Kick open the kitchen doors',level:'kitchen'}]}
 };
+var CUTSCENE=[
+  {scene:0,text:"Head Chef Gobble sat down with a THUMP that rattled every pot in the kitchen.<br><br><i>\"You… you're just a little roll,\"</i> he puffed. <i>\"How are you so strong?\"</i>"},
+  {scene:1,text:"<i>\"I'm rolling for my friends,\"</i> said Maki. <i>\"Why did you take our chopsticks?\"</i><br><br>Gobble looked at his shoes. <i>\"Nobody ever comes to my restaurant. I thought magic chopsticks would finally make me a great chef.\"</i>"},
+  {scene:1,text:"Maki rolled closer and held out a worn little card — <b>Grandma Nori's noodle recipe</b>.<br><br><i>\"Magic doesn't make food special. Cooking for friends does. Here — practice this, and invite everybody.\"</i>"},
+  {scene:2,text:"The Golden Chopsticks went home to the <b>Sushi Shrine</b>, and the color poured back into Sushi Land like syrup on pancakes — the beach, the river, the mountain, all of it warm and bright again."},
+  {scene:3,text:"And Gobble? His noodle shop opened the very next week — the line goes around the block, sushi and humans side by side.<br><br>He handed Maki his old chef hat to keep. <i>\"My new one fits better,\"</i> he grinned. It says <b>FRIEND OF SUSHI LAND</b>."}
+];
 
 // ============================== THEMES ==============================
 var THEMES={
@@ -184,104 +418,147 @@ var THEMES={
   tempura:{sky:['#ff9d4d','#ffe3b3'],top:'#e8a34e',ground:'#a86a2e',plat:'#c98d4b',crate:'#e3b04e',liquid:null,deco:'town',dark:false},
   rice:{sky:['#8ec9f5','#eaf7ff'],top:'#ffffff',ground:'#c3d9e6',plat:'#9fc4d8',crate:'#b9d4e2',liquid:null,deco:'mountain',dark:false},
   miso:{sky:['#b7b46b','#eef0c0'],top:'#7d9b4e',ground:'#5f6f37',plat:'#8fa050',crate:'#a8905a',liquid:'#7a5c28',deco:'marsh',dark:false},
+  freezer:{sky:['#9fc9e8','#e8f6ff'],top:'#f2fafd',ground:'#a8c8dc',plat:'#cfe7f2',crate:'#9fd0e8',liquid:null,deco:'freezer',dark:false,ice:true},
+  rooftops:{sky:['#141b3c','#3c3168'],top:'#8a4b3a',ground:'#5e3535',plat:'#8a6f4e',crate:'#a8763a',liquid:null,deco:'night',dark:true,moon:true},
+  dining:{sky:['#4a2c2a','#7a4a3c'],top:'#8a2f2b',ground:'#5d3a25',plat:'#9c7b4f',crate:'#8a5a2b',liquid:null,deco:'dining',dark:true},
   kitchen:{sky:['#4b5560','#8f9aa6'],top:'#c0392b',ground:'#7d3025',plat:'#95a5a6',crate:'#b8763a',liquid:null,deco:'kitchen',dark:true}
 };
+var ENEMY_SPD={chef:1.1,netter:0,tosser:0,chaser:0.9};
 
 // ============================== LEVEL BUILDER ==============================
-function builder(id,width){
-  var o={id:id,W:width,solids:[],oneways:[],springs:[],enemies:[],rice:[],cp:0,goal:0,boss:null,deco:[]};
+function builder(id,width,mul){
+  mul=mul||1;
+  var o={id:id,W:width,mul:mul,solids:[],oneways:[],springs:[],enemies:[],rice:[],spikes:[],movers:[],cp:0,goal:0,boss:null,deco:[]};
   function g(x0,x1){o.solids.push({x:x0,y:GY,w:x1-x0,h:260,kind:'ground'});}
   function crate(x,cols,rows){cols=cols||1;rows=rows||1;
     for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)o.solids.push({x:x+i*48,y:GY-48*(j+1),w:48,h:48,kind:'crate'});}
   function plat(x,w,y){o.oneways.push({x:x,y:y,w:w,h:14});}
   function spr(x,y){y=y||GY;o.springs.push({x:x-23,y:y-18,w:46,h:18,t:0});}
-  function en(x,r,big){r=r||100;var h=big?88:52,w=big?64:36;
-    var e={x:x,y:GY-h/2,w:w,h:h,x0:x-r,x1:x+r,dir:1,spd:big?1.7:1.1,hp:big?3:1,big:!!big,squash:0,flash:0,dead:false,phase:Math.random()*6};
+  function spike(x,w){o.spikes.push({x:x,y:GY-16,w:w,h:16});}
+  function mover(x,w,y,axis,range,spd,ph){o.movers.push({x0:x,y0:y,w:w,h:14,axis:axis,range:range,spd:spd,ph:ph||0,x:x,y:y,dx:0,dy:0});}
+  function en(x,r,type){
+    var big=(type===true), t=big?'chef':(type||'chef');
+    var h=big?88:52,w=big?64:36;
+    var e={x:x,y:GY-h/2,w:w,h:h,type:t,x0:x-r,x1:x+r,dir:1,spd:(big?1.7:ENEMY_SPD[t])*mul,
+      hp:big?3:1,big:big,squash:0,flash:0,dead:false,phase:Math.random()*6,
+      baseY:GY-h/2,vy:0,vx2:0,t:50,cool:60,wind:0,st:'walk'};
     o.enemies.push(e); if(big)o.boss=e; return e;}
   function riceRow(x,n,y,dx){y=y||GY-58;dx=dx||42;for(var i=0;i<n;i++)o.rice.push({x:x+i*dx,y:y,got:false});}
   function riceArc(x0,x1,top){var n=5;for(var i=0;i<n;i++){var t=i/(n-1);
     o.rice.push({x:x0+(x1-x0)*t,y:(GY-45)-Math.sin(t*Math.PI)*(top||110),got:false});}}
-  // deco positions (parallax)
   for(var dx2=100;dx2<width;dx2+=200+Math.random()*180){
     o.deco.push({x:dx2,s:0.7+Math.random()*0.8,v:Math.floor(Math.random()*3),y:Math.random()});
   }
-  return {o:o,g:g,crate:crate,plat:plat,spr:spr,en:en,riceRow:riceRow,riceArc:riceArc};
+  return {o:o,g:g,crate:crate,plat:plat,spr:spr,spike:spike,mover:mover,en:en,riceRow:riceRow,riceArc:riceArc};
 }
 
 function makeLevels(){
   var L={},b;
-  // ---- Bamboo Beach ----
-  b=builder('beach',3000);
-  b.g(0,880); b.crate(460,1,1); b.riceRow(200,5); b.en(660,90);
+  // ---- Bamboo Beach (gentle intro: chefs only) ----
+  b=builder('beach',3000,1);
+  b.g(0,880); b.crate(460,1,1); b.riceRow(200,5); b.en(660,90,'chef');
   b.riceArc(880,1030,110);
-  b.g(1030,1980); b.plat(1150,150,356); b.riceRow(1175,3,326); b.crate(1400,2,1); b.en(1600,110);
+  b.g(1030,1980); b.plat(1150,150,356); b.riceRow(1175,3,326); b.crate(1400,2,1); b.en(1600,110,'chef');
   b.spr(1760); b.riceArc(1690,1840,190);
-  b.g(2100,3000); b.en(2300,100); b.crate(2500,1,2); b.riceRow(2610,4); b.riceArc(1980,2100,110);
+  b.g(2100,3000); b.en(2300,100,'chef'); b.crate(2500,1,2); b.riceRow(2610,4); b.riceArc(1980,2100,110);
   b.o.cp=1900; b.o.goal=2860; L.beach=b.o;
-  // ---- Wasabi Cave ----
-  b=builder('wasabi',3100);
-  b.g(0,760); b.crate(400,1,2); b.riceRow(180,4); b.en(600,90);
+  // ---- Wasabi Cave (meet the Net Kids) ----
+  b=builder('wasabi',3100,1);
+  b.g(0,760); b.crate(400,1,2); b.riceRow(180,4); b.en(600,90,'chef');
   b.riceArc(760,900,110);
   b.g(900,1760); b.plat(1000,140,356); b.riceRow(1020,3,326); b.plat(1220,140,250); b.riceRow(1240,3,220);
-  b.en(1450,120); b.crate(1500,1,1);
+  b.en(1450,120,'chef'); b.crate(1500,1,1);
   b.riceArc(1760,1860,110);
   b.g(1860,3100); b.spr(1980); b.plat(2080,150,300); b.riceRow(2105,3,270);
-  b.en(2280,110); b.crate(2470,2,1); b.en(2720,90); b.riceRow(2560,4);
+  b.en(2280,110,'netter'); b.crate(2470,2,1); b.en(2720,90,'netter'); b.riceRow(2560,4);
   b.o.cp=1620; b.o.goal=2960; L.wasabi=b.o;
-  // ---- Soy Sauce River ----
-  b=builder('soy',3100);
-  b.g(0,700); b.riceRow(200,5); b.en(490,90);
+  // ---- Soy Sauce River (Net Kids by the water) ----
+  b=builder('soy',3100,1);
+  b.g(0,700); b.riceRow(200,5); b.en(490,90,'chef');
   b.plat(750,150,402); b.plat(960,150,362); b.riceRow(790,2,372); b.riceRow(1000,2,332);
-  b.g(1150,1750); b.crate(1300,1,1); b.spr(1500); b.riceArc(1430,1580,190); b.en(1640,80);
+  b.g(1150,1750); b.crate(1300,1,1); b.spr(1500); b.riceArc(1430,1580,190); b.en(1640,80,'netter');
   b.plat(1795,150,406); b.plat(2005,150,366); b.riceRow(1835,2,376); b.riceRow(2045,2,336);
-  b.g(2150,3100); b.en(2350,110); b.crate(2560,2,1); b.en(2760,100); b.riceRow(2640,4);
+  b.g(2150,3100); b.en(2350,110,'chef'); b.crate(2560,2,1); b.en(2760,100,'netter'); b.riceRow(2640,4);
   b.o.cp=1560; b.o.goal=2980; L.soy=b.o;
-  // ---- Ginger Garden ----
-  b=builder('ginger',3000);
-  b.g(0,940); b.riceRow(180,5); b.crate(520,1,1); b.en(720,100);
+  // ---- Ginger Garden (first Fork Tosser) ----
+  b=builder('ginger',3000,1.05);
+  b.g(0,940); b.riceRow(180,5); b.crate(520,1,1); b.en(720,100,'chef');
   b.riceArc(940,1080,110);
   b.g(1080,2020); b.plat(1200,150,356); b.riceRow(1225,3,326); b.plat(1430,150,250); b.riceRow(1455,3,220);
-  b.en(1660,120); b.spr(1820); b.riceArc(1750,1900,190);
+  b.en(1660,120,'netter'); b.spr(1820); b.riceArc(1750,1900,190);
   b.riceArc(2020,2130,110);
-  b.g(2130,3000); b.en(2350,90); b.crate(2520,1,2); b.riceRow(2620,4);
+  b.g(2130,3000); b.en(2380,0,'tosser'); b.crate(2520,1,2); b.riceRow(2620,4);
   b.o.cp=1930; b.o.goal=2870; L.ginger=b.o;
-  // ---- Tempura Town ----
-  b=builder('tempura',3100);
+  // ---- Tempura Town (crates + tosser) ----
+  b=builder('tempura',3100,1.05);
   b.g(0,830); b.crate(350,1,1); b.crate(520,2,1); b.crate(650,1,2); b.riceRow(360,2,GY-110); b.riceRow(658,1,GY-158);
   b.riceArc(830,950,110);
-  b.g(950,1920); b.en(1100,110); b.plat(1250,140,356); b.riceRow(1270,3,326);
-  b.crate(1500,3,1); b.riceRow(1510,3,GY-110); b.en(1720,80);
+  b.g(950,1920); b.en(1100,110,'chef'); b.plat(1250,140,356); b.riceRow(1270,3,326);
+  b.crate(1500,3,1); b.riceRow(1510,3,GY-110); b.en(1720,80,'netter');
   b.riceArc(1920,2040,110);
-  b.g(2040,3100); b.spr(2180); b.riceArc(2110,2260,200); b.en(2420,110); b.crate(2620,2,2); b.en(2860,70);
+  b.g(2040,3100); b.spr(2180); b.riceArc(2110,2260,200); b.en(2420,110,'netter'); b.crate(2620,2,2); b.en(2780,0,'tosser'); b.en(2940,60,'chef');
   b.o.cp=1830; b.o.goal=2990; L.tempura=b.o;
-  // ---- Rice Mountain ----
-  b=builder('rice',3200);
+  // ---- Rice Mountain (first Chaser) ----
+  b=builder('rice',3200,1.1);
   b.g(0,1450); b.riceRow(150,5);
   b.crate(720,1,1); b.crate(830,1,2); b.plat(970,140,320); b.riceRow(990,3,290);
-  b.plat(1180,140,220); b.riceRow(1200,3,190); b.en(1330,90);
+  b.plat(1180,140,220); b.riceRow(1200,3,190); b.en(1330,90,'chef');
   b.riceArc(1450,1590,110);
-  b.g(1590,3200); b.spr(1710); b.riceArc(1640,1790,200); b.en(1930,110);
-  b.crate(2120,1,2); b.en(2380,120); b.plat(2540,150,356); b.riceRow(2565,3,326); b.riceRow(2760,4);
+  b.g(1590,3200); b.spr(1710); b.riceArc(1640,1790,200); b.en(1980,150,'chaser');
+  b.crate(2260,1,1); b.en(2500,90,'chef'); b.plat(2640,150,356); b.riceRow(2665,3,326);
+  b.en(2880,0,'tosser'); b.riceRow(2960,4);
   b.o.cp=1620; b.o.goal=3060; L.rice=b.o;
-  // ---- Miso Marsh ----
-  b=builder('miso',3100);
-  b.g(0,760); b.riceRow(200,4); b.en(500,100);
+  // ---- Miso Marsh (mixed patrol) ----
+  b=builder('miso',3100,1.1);
+  b.g(0,760); b.riceRow(200,4); b.en(500,100,'chef');
   b.plat(790,150,404); b.riceRow(828,2,374);
   b.g(920,1750); b.spr(1060); b.plat(1160,130,300); b.riceRow(1180,3,270);
-  b.crate(1400,2,1); b.en(1590,100);
+  b.crate(1400,2,1); b.en(1590,100,'netter');
   b.plat(1780,150,404); b.riceRow(1828,2,374);
-  b.g(1920,3100); b.en(2110,100); b.en(2460,120); b.crate(2660,1,2); b.riceRow(2740,4);
+  b.g(1920,3100); b.en(2140,160,'chaser'); b.en(2560,0,'tosser'); b.crate(2660,1,2); b.riceRow(2740,4);
   b.o.cp=1690; b.o.goal=2980; L.miso=b.o;
-  // ---- Chef's Kitchen (final + boss) ----
-  b=builder('kitchen',3300);
-  b.g(0,800); b.crate(400,2,1); b.riceRow(410,2,GY-110); b.en(620,100);
-  b.riceArc(800,950,110);
-  b.g(950,1870); b.en(1100,110); b.plat(1250,150,356); b.riceRow(1275,3,326);
-  b.en(1520,130); b.crate(1660,1,2);
+  // ---- The Freezer (NEW: slippery ice + ice spikes) ----
+  b=builder('freezer',3300,1.15);
+  b.g(0,820); b.riceRow(180,5); b.en(430,90,'chef'); b.spike(640,64);
+  b.riceArc(820,940,110);
+  b.g(940,1800); b.plat(1080,140,356); b.riceRow(1100,3,326); b.spike(1290,64);
+  b.en(1480,130,'netter'); b.crate(1650,1,2);
+  b.riceArc(1800,1930,110);
+  b.g(1930,3300); b.en(2140,170,'chaser'); b.spike(2420,64); b.spr(2560);
+  b.plat(2660,140,300); b.riceRow(2680,3,270); b.en(2900,100,'chef'); b.spike(3060,48); b.riceRow(2980,3);
+  b.o.cp=1730; b.o.goal=3180; L.freezer=b.o;
+  // ---- Noodle Bar Rooftops (NEW: night, moving platforms, tossers) ----
+  b=builder('rooftops',3400,1.15);
+  b.g(0,700); b.riceRow(160,4); b.crate(380,1,1); b.en(540,0,'tosser');
+  b.mover(730,120,408,'y',52,0.03); b.riceArc(700,860,130);
+  b.g(860,1540); b.en(1010,90,'chef'); b.plat(1160,130,356); b.riceRow(1180,3,326); b.en(1300,0,'tosser');
+  b.mover(1560,130,392,'x',55,0.026); b.riceArc(1540,1700,140);
+  b.g(1700,2400); b.en(1960,140,'netter'); b.crate(2110,2,1); b.riceRow(2118,2,GY-110); b.en(2290,0,'tosser');
+  b.mover(2450,120,380,'y',64,0.032); b.riceArc(2400,2620,140);
+  b.g(2620,3400); b.en(2810,170,'chaser'); b.riceRow(2960,4); b.en(3080,90,'chef'); b.spr(3200); b.riceArc(3150,3300,190);
+  b.o.cp=1780; b.o.goal=3300; L.rooftops=b.o;
+  // ---- The Grand Dining Hall (NEW: the gauntlet) ----
+  b=builder('dining',3500,1.15);
+  b.g(0,780); b.riceRow(180,4); b.en(400,100,'chef');
+  b.riceArc(780,880,110);
+  b.g(880,1750); b.en(1060,130,'netter'); b.plat(1210,140,356); b.riceRow(1230,3,326);
+  b.en(1420,0,'tosser');
+  b.riceArc(1750,1880,110);
+  b.g(1880,3500); b.en(2200,140,'chaser'); b.crate(2420,1,2); b.en(2650,0,'tosser');
+  b.spike(2840,64); b.en(3020,120,'netter'); b.riceRow(3120,4); b.en(3260,90,'chef');
+  b.spr(3360); b.riceArc(3300,3440,200);
+  b.o.cp=1950; b.o.goal=3420; L.dining=b.o;
+  // ---- Chef's Kitchen (final: gauntlet + HEAD CHEF GOBBLE) ----
+  b=builder('kitchen',3400,1.2);
+  b.g(0,830); b.crate(400,2,1); b.riceRow(410,2,GY-110); b.en(620,100,'chef'); b.spike(760,48);
+  b.riceArc(830,950,110);
+  b.g(950,1870); b.en(1100,110,'chef'); b.plat(1250,150,356); b.riceRow(1275,3,326);
+  b.en(1450,130,'netter'); b.crate(1660,1,2);
   b.riceArc(1870,1990,110);
-  b.g(1990,3300); b.en(2150,100); b.spr(2320); b.riceArc(2250,2400,200); b.en(2560,120);
-  b.en(2900,150,true); // HEAD CHEF GOBBLE
-  b.o.cp=1780; b.o.goal=3160; L.kitchen=b.o;
+  b.g(1990,3400); b.en(2200,100,'chaser'); b.riceRow(2390,3);
+  b.en(2620,0,'tosser');
+  b.en(3000,140,true); // HEAD CHEF GOBBLE
+  b.o.cp=2060; b.o.goal=3250; L.kitchen=b.o;
   return L;
 }
 var LEVEL_DEFS=makeLevels();
@@ -302,7 +579,6 @@ window.addEventListener('keyup',function(e){
   if(c==='ArrowRight'||c==='KeyD')input.right=false;
   if(c==='Space'||c==='ArrowUp'||c==='KeyW')input.jumpHeld=false;
 });
-// touch buttons
 function bindHold(el,down,up){
   var on=function(e){e.preventDefault();down();};
   var off=function(e){e.preventDefault();up();};
@@ -328,41 +604,40 @@ window.addEventListener('touchstart',function(){document.body.classList.add('sho
 var state='title';
 var level=null, theme=null;
 var player=null;
-var camX=0, riceCount=0, particles=[], tGlobal=0, rollFrames=0;
+var camX=0, riceCount=0, particles=[], forks=[], tGlobal=0, rollFrames=0;
 var overlayEl=$('#overlay');
 function overlayVisible(){return overlayEl.classList.contains('show');}
 function showOverlay(html){overlayEl.innerHTML=html;overlayEl.classList.add('show');}
 function hideOverlay(){overlayEl.classList.remove('show');overlayEl.innerHTML='';}
 function setHUD(vis){$('#hud').style.display=vis?'flex':'none';}
 function updateHUD(){
-  var h='';for(var i=0;i<3;i++)h+=(i<player.hearts)?'❤️':'🤍';
-  $('#hearts').textContent=h;
-  $('#riceHud').textContent='🍚 '+riceCount;
+  var h='';for(var i=0;i<3;i++)h+='<svg viewBox="0 0 24 24" fill="#ff5e6c">'+((i<player.hearts)?'<path d="M12 21 C5.4 15.4 2 11.4 2 7.8 A4.6 4.6 0 0 1 12 5.4 A4.6 4.6 0 0 1 22 7.8 C22 11.4 18.6 15.4 12 21 Z"/>':'<path d="M12 21 C5.4 15.4 2 11.4 2 7.8 A4.6 4.6 0 0 1 12 5.4 A4.6 4.6 0 0 1 22 7.8 C22 11.4 18.6 15.4 12 21 Z" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>')+'</svg>';
+  $('#hearts').innerHTML=h;
+  $('#riceHud').innerHTML='<svg viewBox="0 0 24 24" fill="#fffdf5">'+ '<path d="M3 12 h18 A9 8 0 0 1 3 12 Z"/><ellipse cx="8.5" cy="9" rx="2.4" ry="1.5"/><ellipse cx="13" cy="7.4" rx="2.4" ry="1.5"/><ellipse cx="16.8" cy="9.6" rx="2.2" ry="1.4"/>'+'</svg> '+riceCount;
   $('#lvlName').textContent=NAMES[level.id];
 }
 function banner(txt){
   var b=$('#banner');b.textContent=txt;b.classList.add('show');
   setTimeout(function(){b.classList.remove('show');},2000);
 }
-$('#hud-mute').addEventListener('click',function(){
-  save.muted=!save.muted;persist();this.textContent=save.muted?'🔇':'🔊';sfx.click();
-});
-$('#hud-mute').textContent=save.muted?'🔇':'🔊';
+function muteIcon(){$('#hud-mute').innerHTML=icon(save.muted?'sndOff':'sndOn');}
+$('#hud-mute').addEventListener('click',function(){save.muted=!save.muted;persist();muteIcon();sfx.click();});
+muteIcon();
+$('#hud-pack').innerHTML=icon('pack');
 $('#hud-pack').addEventListener('click',function(){sfx.click();openBackpack();});
 
 // ============================== FLOW: SCREENS ==============================
+function prizeCount(){return PRIZE_ORDER.filter(function(k){return save.prizes[k];}).length;}
 function showTitle(){
   state='title';setHUD(false);
-  var n=PRIZE_ORDER.filter(function(k){return save.prizes[k];}).length;
   showOverlay(
-    '<div class="card">'+
-    '<p class="bigmoji">🍣</p>'+
+    '<div class="card">'+TITLE_ART+
     '<h1>Sushi Adventures</h1>'+
-    '<p>Roll! Jump! Bounce on the Hungry Humans!<br>Win a prize after every level. 🎒 '+n+'/8 prizes found</p>'+
-    '<button id="b-start">▶️ Start Adventure</button>'+
-    '<button id="b-pack" class="alt">🎒 Prize Backpack</button>'+
-    '<p class="hint">⬅️➡️ or A/D to roll &nbsp;•&nbsp; ⬆️ / SPACE to jump<br>On a phone or tablet? Use the buttons on the screen!</p>'+
-    '<p class="hint portrait-only">📱 Turn your phone sideways for the best view!</p>'+
+    '<p>Bring the <b>Golden Chopsticks</b> home before Sushi Land goes stale!<br>'+prizeCount()+'/12 prizes found</p>'+
+    '<button id="b-start">'+icon('play')+'Start Adventure</button>'+
+    '<button id="b-pack" class="alt">'+icon('pack')+'Prize Backpack</button>'+
+    '<p class="hint">Arrow keys or A/D to roll &bull; Up / SPACE to jump<br>On a phone or tablet? Use the buttons on the screen!</p>'+
+    '<p class="hint portrait-only">'+icon('rotate')+' Turn your phone sideways for the best view!</p>'+
     '</div>');
   $('#b-start').addEventListener('click',function(){sfx.click();showStory('intro');});
   $('#b-pack').addEventListener('click',function(){sfx.click();openBackpack();});
@@ -370,12 +645,12 @@ function showTitle(){
 function showStory(key){
   state='story';setHUD(false);
   var node=STORY[key];
-  var btns=node.choices.map(function(ch,i){
-    return '<button class="'+(ch.cls||'')+'" data-l="'+ch.level+'">'+ch.label+'</button>';
+  var btns=node.choices.map(function(ch){
+    return '<button class="'+(ch.cls||'')+'" data-l="'+ch.level+'">'+(ch.ic?icon(ch.ic):'')+ch.label+'</button>';
   }).join('');
   showOverlay(
     '<div class="card">'+
-    (key==='intro'?'<p class="bigmoji">🍣</p><h2>The Story Begins…</h2>':'<h2>Which way, Maki?</h2>')+
+    (key==='intro'?TITLE_ART+'<h2>'+node.title+'</h2>':'<h2>Which way, Maki?</h2>')+
     '<p>'+node.text+'</p>'+btns+
     '</div>');
   var list=overlayEl.querySelectorAll('button[data-l]');
@@ -386,31 +661,50 @@ function showStory(key){
 function showPrize(id){
   state='prize';
   var p=PRIZES[id];
-  var isFinal=(id==='kitchen');
   showOverlay(
     '<div class="card">'+
-    '<h2>'+(isFinal?'🏆 YOU BEAT THE GAME! 🏆':'Level Complete!')+'</h2>'+
-    '<p class="bag">🎁</p>'+
+    '<h2>Level Complete!</h2>'+
+    BAG_ART+
     '<p style="margin:.2em 0">A piece of paper pops out…</p>'+
-    '<div class="paper"><div class="pmoji">'+p.emoji+'</div><div class="pname">'+p.name+'</div></div>'+
-    '<button id="b-take">Put it in my backpack! 🎒</button>'+
+    '<div class="paper">'+prizeSVG(id)+'<div class="pname">'+p.name+'</div></div>'+
+    '<button id="b-take">'+icon('pack')+'Put it in my backpack!</button>'+
     '</div>');
   $('#b-take').addEventListener('click',function(){
     sfx.coin();
-    if(isFinal)showVictory();else showStory(id);
+    showStory(id);
   });
 }
-function showVictory(){
+function showCutscene(i){
+  state='cutscene';setHUD(false);
+  var c=CUTSCENE[i];
+  var last=(i===CUTSCENE.length-1);
+  showOverlay(
+    '<div class="card" style="padding-top:2vmin">'+
+    sceneSVG(c.scene)+
+    '<p style="text-align:left">'+c.text+'</p>'+
+    '<button id="b-next">'+(last?icon('play')+'Return the Chopsticks':icon('next')+'Next')+'</button>'+
+    '</div>');
+  $('#b-next').addEventListener('click',function(){
+    sfx.click();
+    if(last){
+      save.prizes.kitchen=true;save.prizes.golden=true;persist();
+      sfx.fanfare();
+      showHero();
+    }else showCutscene(i+1);
+  });
+}
+function showHero(){
   state='victory';setHUD(false);
-  var n=PRIZE_ORDER.filter(function(k){return save.prizes[k];}).length;
+  var n=prizeCount();
   showOverlay(
     '<div class="card">'+
-    '<p class="bigmoji">🥢✨🍣✨🥢</p>'+
-    '<h1>YOU DID IT!</h1>'+
-    '<p><b>Maki got the Golden Chopsticks back!</b><br>All of Sushi Land is cheering for you! 🎉</p>'+
-    '<p>🎒 Prizes collected: <b>'+n+' / 8</b>'+(n<8?'<br><span class="hint">Play again and pick different paths to find them all!</span>':'<br>⭐ You found EVERY prize! Amazing! ⭐')+'</p>'+
-    '<button id="b-again">🔁 Play Again</button>'+
-    '<button id="b-vpack" class="alt">🎒 See My Prizes</button>'+
+    '<h1>GUARDIAN OF SUSHI LAND</h1>'+
+    '<div style="width:clamp(90px,20vmin,150px);margin:0 auto">'+prizeSVG('golden')+'</div>'+
+    '<p><b>You brought the Golden Chopsticks home!</b><br>Gobble\'s chef hat and the chopsticks are in your backpack.</p>'+
+    '<p>Prizes found: <b>'+n+' / 12</b> &bull; Rice collected: <b>'+riceCount+'</b>'+
+    (n<12?'<br><span class="hint">Play again and pick different paths to find every prize!</span>':'<br><b>You found EVERY prize. Legendary!</b>')+'</p>'+
+    '<button id="b-again">'+icon('redo')+'Play Again</button>'+
+    '<button id="b-vpack" class="alt">'+icon('pack')+'See My Prizes</button>'+
     '</div>');
   $('#b-again').addEventListener('click',function(){sfx.click();showTitle();});
   $('#b-vpack').addEventListener('click',function(){sfx.click();openBackpack();});
@@ -421,23 +715,22 @@ function openBackpack(){
   var slots=PRIZE_ORDER.map(function(k){
     var p=PRIZES[k];
     if(save.prizes[k]){
-      return '<div class="slot"><div class="pmoji">'+p.emoji+'</div><div class="pname">'+p.name+'</div></div>';
+      return '<div class="slot">'+prizeSVG(k)+'<div class="pname">'+p.name+'</div></div>';
     }
-    return '<div class="slot empty"><div class="pmoji">❓</div><div class="pname">???</div></div>';
+    return '<div class="slot empty"><div class="q">?</div><div class="pname">???</div></div>';
   }).join('');
-  var n=PRIZE_ORDER.filter(function(k){return save.prizes[k];}).length;
   showOverlay(
     '<div class="card">'+
-    '<h2>🎒 Prize Backpack</h2>'+
-    '<p>'+n+' / 8 prizes found</p>'+
+    '<h2>Prize Backpack</h2>'+
+    '<p style="margin:.2em 0">'+prizeCount()+' / 12 prizes found</p>'+
     '<div class="packgrid">'+slots+'</div>'+
-    '<button id="b-close" class="subtle">✖ Close</button>'+
+    '<button id="b-close" class="subtle">'+icon('close')+'Close</button>'+
     '</div>');
   $('#b-close').addEventListener('click',function(){
     sfx.click();
     var r=packReturn;packReturn=null;
     if(r==='title')showTitle();
-    else if(r==='victory')showVictory();
+    else if(r==='victory')showHero();
     else if(r==='play'){state='play';hideOverlay();}
     else showTitle();
   });
@@ -446,11 +739,10 @@ function showGameOver(){
   state='gameover';
   showOverlay(
     '<div class="card">'+
-    '<p class="bigmoji">😵🍣</p>'+
     '<h2>Oh no! Maki got gobbled!</h2>'+
     '<p>Don\'t worry — brave sushi rolls never give up!</p>'+
-    '<button id="b-retry">💪 Try '+NAMES[level.id]+' Again</button>'+
-    '<button id="b-home" class="subtle">🏠 Back to Title</button>'+
+    '<button id="b-retry">'+icon('muscle')+'Try '+NAMES[level.id]+' Again</button>'+
+    '<button id="b-home" class="subtle">'+icon('home')+'Back to Title</button>'+
     '</div>');
   $('#b-retry').addEventListener('click',function(){sfx.click();loadLevel(level.id);});
   $('#b-home').addEventListener('click',function(){sfx.click();showTitle();});
@@ -458,10 +750,10 @@ function showGameOver(){
 
 // ============================== LEVEL LOAD / COMPLETE ==============================
 function freshLevel(id){
-  // deep-ish copy of mutable bits so replays start clean
   var d=LEVEL_DEFS[id];
-  var lv={id:id,W:d.W,solids:d.solids,oneways:d.oneways,deco:d.deco,cp:d.cp,goal:d.goal,
+  var lv={id:id,W:d.W,solids:d.solids,oneways:d.oneways,deco:d.deco,cp:d.cp,goal:d.goal,spikes:d.spikes,
     springs:d.springs.map(function(s){return {x:s.x,y:s.y,w:s.w,h:s.h,t:0};}),
+    movers:d.movers.map(function(m){var c={};for(var k in m)c[k]=m[k];return c;}),
     rice:d.rice.map(function(r){return {x:r.x,y:r.y,got:false};}),
     enemies:d.enemies.map(function(e){var c={};for(var k in e)c[k]=e[k];return c;}),
     boss:null,cpHit:false,goalOpen:true};
@@ -474,17 +766,22 @@ function loadLevel(id){
   theme=THEMES[id];
   player={x:80,y:GY-40,vx:0,vy:0,hw:22,hh:22,rot:0,face:1,onGround:false,coyote:0,
     hearts:3,inv:0,squash:0,prevBottom:0,respawnX:80};
-  camX=0;particles=[];rollFrames=0;
+  camX=0;particles=[];forks=[];rollFrames=0;
   hideOverlay();setHUD(true);updateHUD();
   state='play';
   banner(NAMES[id]+(id==='kitchen'?' — FINAL LEVEL!':''));
 }
 function completeLevel(){
-  state='prize';
   sfx.fanfare();
-  save.prizes[level.id]=true;persist();
   burst(player.x,player.y,'star',14);
-  setTimeout(function(){showPrize(level.id);},450);
+  if(level.id==='kitchen'){
+    state='cutscene';
+    setTimeout(function(){showCutscene(0);},500);
+  }else{
+    state='prize';
+    save.prizes[level.id]=true;persist();
+    setTimeout(function(){showPrize(level.id);},450);
+  }
 }
 
 // ============================== PHYSICS / UPDATE ==============================
@@ -506,17 +803,101 @@ function respawn(){
   player.x=player.respawnX;player.y=GY-60;player.vx=0;player.vy=0;player.inv=95;
   camX=clamp(player.x-W*0.38,0,level.W-W);
 }
+function throwFork(e){
+  var dx=player.x-e.x;
+  forks.push({x:e.x+e.dir*16,y:e.y-e.h*0.15,
+    vx:e.dir*(2.6+Math.min(2.4,Math.abs(dx)/170)),vy:-7.2,stuck:0});
+  sfx.throwF();
+}
+function updateEnemy(e){
+  var p=player;
+  if(e.dead)return;
+  if(e.squash>0){e.squash--;if(e.squash<=0)e.dead=true;return;}
+  if(e.flash>0)e.flash--;
+  if(e.big){ // HEAD CHEF GOBBLE
+    e.x+=e.dir*e.spd;
+    if(e.x<e.x0){e.x=e.x0;e.dir=1;} if(e.x>e.x1){e.x=e.x1;e.dir=-1;}
+    e.phase+=0.18; e.cool--;
+    if(e.hp<=2&&e.cool<=0&&Math.abs(p.x-e.x)<520&&forks.length<6){
+      e.dir=p.x>e.x?1:-1; throwFork(e); e.cool=150;
+    }
+  }else switch(e.type){
+    case 'chef':
+      e.x+=e.dir*e.spd;
+      if(e.x<e.x0){e.x=e.x0;e.dir=1;} if(e.x>e.x1){e.x=e.x1;e.dir=-1;}
+      e.phase+=0.18;
+      break;
+    case 'netter':
+      if(e.y<e.baseY||e.vy!==0){
+        e.y+=e.vy;e.vy+=0.5;e.x=clamp(e.x+e.vx2,e.x0,e.x1);
+        if(e.y>=e.baseY){e.y=e.baseY;e.vy=0;e.vx2=0;e.t=45+Math.random()*50;}
+      }else{
+        e.t--;
+        if(e.t<=0){var d=p.x>e.x?1:-1;e.dir=d;e.vy=-8.4;e.vx2=d*2.4*(e.spd&&1)* (level.mul||1);}
+      }
+      e.phase+=0.2;
+      break;
+    case 'tosser':
+      e.dir=p.x>e.x?1:-1;
+      if(e.wind>0){
+        e.wind--; if(e.wind===0)throwFork(e);
+      }else{
+        e.cool--;
+        if(e.cool<=0&&Math.abs(p.x-e.x)<470&&Math.abs(p.y-e.y)<170&&forks.length<6){e.wind=22;e.cool=125;}
+      }
+      break;
+    case 'chaser':
+      if(e.st==='wind'){e.t--;if(e.t<=0){e.st='dash';e.t=52;}}
+      else if(e.st==='dash'){
+        e.x+=e.dir*4.6*(level.mul||1);e.t--;
+        if(e.x<=e.x0||e.x>=e.x1){e.x=clamp(e.x,e.x0,e.x1);e.st='tired';e.t=50;}
+        else if(e.t<=0){e.st='tired';e.t=50;}
+      }
+      else if(e.st==='tired'){e.t--;if(e.t<=0)e.st='walk';}
+      else{
+        e.x+=e.dir*e.spd;
+        if(e.x<e.x0){e.x=e.x0;e.dir=1;} if(e.x>e.x1){e.x=e.x1;e.dir=-1;}
+        if(e.cool<=0&&Math.abs(p.y-e.y)<70&&Math.abs(p.x-e.x)<270){
+          e.st='wind';e.t=26;e.dir=p.x>e.x?1:-1;e.cool=175;sfx.alert();
+        }
+      }
+      e.cool--;
+      e.phase+=(e.st==='dash'?0.4:0.15);
+      break;
+  }
+  // collide with player
+  if(rectHit(p.x-p.hw,p.y-p.hh,p.hw*2,p.hh*2,{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h})){
+    var stomp=p.vy>0&&p.prevBottom<=e.y-e.h/2+(e.big?28:18);
+    if(stomp&&e.flash<=0){
+      e.hp--;p.vy=-11;p.squash=-0.3;
+      if(e.hp<=0){e.squash=26;sfx.stomp();burst(e.x,e.y-e.h/2,'star',8);
+        if(e.big){level.goalOpen=true;sfx.fanfare();banner('You beat Head Chef Gobble!');burst(level.goal,GY-60,'star',16);}
+      }else{e.flash=32;e.spd+=0.35;sfx.bossHit();burst(e.x,e.y-e.h/2,'star',5);}
+    }else if(!stomp){
+      hurt(p.x<e.x?-1:1);
+    }
+  }
+}
 function step(){
   tGlobal++;
   if(state!=='play')return;
   var p=player;
+  var ice=!!theme.ice;
+  // ---- movers ----
+  var i,s,m;
+  for(i=0;i<level.movers.length;i++){m=level.movers[i];
+    var ph=tGlobal*m.spd+m.ph, off=Math.sin(ph)*m.range;
+    var nx=m.x0+(m.axis==='x'?off:0), ny=m.y0+(m.axis==='y'?off:0);
+    m.dx=nx-m.x;m.dy=ny-m.y;m.x=nx;m.y=ny;
+  }
   // ---- horizontal input (Sonic-style speed build) ----
   var max=MAXSPD;
   if((input.left||input.right)&&p.onGround)rollFrames++;else if(!input.left&&!input.right)rollFrames=0;
   if(rollFrames>40)max=MAXSPD_ROLL;
-  if(input.left){p.vx-=ACC;p.face=-1;}
-  if(input.right){p.vx+=ACC;p.face=1;}
-  if(!input.left&&!input.right)p.vx*=FRIC;
+  var acc=ice&&p.onGround?ACC*0.55:ACC;
+  if(input.left){p.vx-=acc;p.face=-1;}
+  if(input.right){p.vx+=acc;p.face=1;}
+  if(!input.left&&!input.right)p.vx*=(ice&&p.onGround?0.965:FRIC);
   p.vx=clamp(p.vx,-max,max);
   if(Math.abs(p.vx)<0.05)p.vx=0;
   // ---- jump ----
@@ -525,13 +906,12 @@ function step(){
   if(input.jumpBuf>0&&p.coyote>0){
     p.vy=JUMPV;p.coyote=0;input.jumpBuf=0;p.squash=-0.25;sfx.jump();
   }
-  if(!input.jumpHeld&&p.vy<-6)p.vy=-6; // variable jump height
+  if(!input.jumpHeld&&p.vy<-6)p.vy=-6;
   // ---- gravity ----
   p.vy=Math.min(p.vy+GRAV,16);
   // ---- move X ----
   p.x+=p.vx;
   p.x=clamp(p.x,p.hw,level.W-p.hw);
-  var i,s;
   for(i=0;i<level.solids.length;i++){s=level.solids[i];
     if(rectHit(p.x-p.hw,p.y-p.hh,p.hw*2,p.hh*2,s)){
       if(p.vx>0)p.x=s.x-p.hw;else if(p.vx<0)p.x=s.x+s.w+p.hw;
@@ -552,6 +932,12 @@ function step(){
        p.x+p.hw>s.x&&p.x-p.hw<s.x+s.w&&p.y+p.hh>=s.y&&p.y+p.hh<=s.y+s.h+p.vy+2){
       p.y=s.y-p.hh;if(p.vy>8)p.squash=0.3;p.vy=0;grounded=true;
     }}
+  for(i=0;i<level.movers.length;i++){m=level.movers[i];
+    if(p.vy>=0&&p.prevBottom<=m.y+5&&
+       p.x+p.hw>m.x&&p.x-p.hw<m.x+m.w&&p.y+p.hh>=m.y&&p.y+p.hh<=m.y+m.h+p.vy+4){
+      p.y=m.y-p.hh;if(p.vy>8)p.squash=0.3;p.vy=0;grounded=true;
+      p.x+=m.dx; // ride along
+    }}
   p.onGround=grounded;
   if(grounded)p.coyote=7;
   // ---- springs ----
@@ -560,8 +946,15 @@ function step(){
     if(p.vy>=0&&rectHit(p.x-p.hw,p.y-p.hh,p.hw*2,p.hh*2+6,s)){
       p.vy=SPRINGV;p.y=s.y-p.hh;s.t=14;p.squash=-0.35;sfx.spring();burst(p.x,p.y+16,'dust',5);
     }}
+  // ---- spikes ----
+  if(p.inv<=0)for(i=0;i<level.spikes.length;i++){s=level.spikes[i];
+    if(rectHit(p.x-p.hw,p.y-p.hh,p.hw*2,p.hh*2,s)){
+      hurt(p.x<s.x+s.w/2?-1:1);
+      if(state!=='play')return;
+      break;
+    }}
   // ---- roll rotation / dust ----
-  p.rot+=p.vx/24; // true rolling: rotation matches ground distance for a 24px-radius roll
+  p.rot+=p.vx/24;
   if(p.squash)p.squash*=0.82;
   if(p.inv>0)p.inv--;
   if(p.onGround&&Math.abs(p.vx)>5&&tGlobal%5===0){
@@ -573,30 +966,23 @@ function step(){
       r.got=true;riceCount++;updateHUD();sfx.coin();burst(r.x,r.y,'spark',4);
     }}
   // ---- checkpoint ----
-  if(!level.cpHit&&p.x>level.cp){level.cpHit=true;p.respawnX=level.cp;sfx.check();banner('Checkpoint! 🚩');}
+  if(!level.cpHit&&p.x>level.cp){level.cpHit=true;p.respawnX=level.cp;sfx.check();banner('Checkpoint!');}
   // ---- enemies ----
   for(i=0;i<level.enemies.length;i++){
-    var e=level.enemies[i];
-    if(e.dead)continue;
-    if(e.squash>0){e.squash--;if(e.squash<=0)e.dead=true;continue;}
-    if(e.flash>0)e.flash--;
-    e.x+=e.dir*e.spd;
-    if(e.x<e.x0){e.x=e.x0;e.dir=1;}
-    if(e.x>e.x1){e.x=e.x1;e.dir=-1;}
-    e.phase+=0.18;
-    // collide with player
-    if(rectHit(p.x-p.hw,p.y-p.hh,p.hw*2,p.hh*2,{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h})){
-      var stomp=p.vy>0&&p.prevBottom<=e.y-e.h/2+(e.big?28:18);
-      if(stomp&&e.flash<=0){
-        e.hp--;p.vy=-11;p.squash=-0.3;
-        if(e.hp<=0){e.squash=26;sfx.stomp();burst(e.x,e.y-e.h/2,'star',8);
-          if(e.big){level.goalOpen=true;sfx.fanfare();banner('You beat Head Chef Gobble! 🎉');burst(level.goal,GY-60,'star',16);}
-        }else{e.flash=32;e.spd+=0.35;sfx.bossHit();burst(e.x,e.y-e.h/2,'star',5);}
-      }else if(!stomp){
-        hurt(p.x<e.x?-1:1);
-        if(state!=='play')return;
-      }
+    updateEnemy(level.enemies[i]);
+    if(state!=='play')return;
+  }
+  // ---- forks ----
+  for(i=forks.length-1;i>=0;i--){var f=forks[i];
+    if(f.stuck>0){f.stuck--;if(f.stuck<=0)forks.splice(i,1);continue;}
+    f.x+=f.vx;f.y+=f.vy;f.vy+=0.34;
+    if(p.inv<=0&&Math.abs(f.x-p.x)<24&&Math.abs(f.y-p.y)<26){
+      forks.splice(i,1);hurt(f.vx>0?1:-1);
+      if(state!=='play')return;
+      continue;
     }
+    if(f.y>GY-3){f.y=GY-3;f.stuck=34;continue;}
+    if(f.x<camX-100||f.x>camX+W+100||f.y>H+40)forks.splice(i,1);
   }
   // ---- fell in a pit ----
   if(p.y>H+90){
@@ -620,50 +1006,68 @@ function step(){
 
 // ============================== RENDER ==============================
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawHeart(x,y,s,filled){
+  ctx.save();ctx.translate(x,y);ctx.scale(s/12,s/12);
+  ctx.beginPath();
+  ctx.moveTo(0,9);ctx.bezierCurveTo(-7,3,-10,-1,-10,-4);
+  ctx.bezierCurveTo(-10,-9,-4,-11,0,-6);
+  ctx.bezierCurveTo(4,-11,10,-9,10,-4);
+  ctx.bezierCurveTo(10,-1,7,3,0,9);ctx.closePath();
+  if(filled){ctx.fillStyle='#ff5e6c';ctx.fill();}
+  else{ctx.fillStyle='rgba(255,255,255,.25)';ctx.fill();}
+  ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.restore();
+}
 function drawSky(){
   var ggr=ctx.createLinearGradient(0,0,0,H);
   ggr.addColorStop(0,theme.sky[0]);ggr.addColorStop(1,theme.sky[1]);
   ctx.fillStyle=ggr;ctx.fillRect(0,0,W,H);
+  if(theme.moon){
+    var mx=W-140-camX*0.05;
+    ctx.fillStyle='rgba(255,243,196,.25)';ctx.beginPath();ctx.arc(mx,86,44,0,7);ctx.fill();
+    ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(mx,86,26,0,7);ctx.fill();
+    ctx.fillStyle='rgba(20,27,60,.9)';ctx.beginPath();ctx.arc(mx-11,80,22,0,7);ctx.fill();
+  }
 }
 function drawDeco(){
   var i,d,x;
   for(i=0;i<level.deco.length;i++){
     d=level.deco[i];x=d.x-camX*0.45;
-    if(x<-140||x>W+140)continue;
+    if(x<-160||x>W+160)continue;
     ctx.save();ctx.translate(x,0);
     switch(theme.deco){
       case 'beach':
-        if(d.v===0){ // bamboo
+        if(d.v===0){
           ctx.fillStyle='#4e9b4e';
           for(var j=0;j<3;j++){ctx.fillRect(-6,GY-150*d.s+j*50*d.s,12,46*d.s);}
           ctx.fillStyle='#7cc47c';ctx.fillRect(-6,GY-150*d.s,12,8);
-        }else{ // cloud
+        }else{
           ctx.fillStyle='rgba(255,255,255,.85)';
           var cy=60+d.y*120;
           ctx.beginPath();ctx.arc(0,cy,20*d.s,0,7);ctx.arc(22*d.s,cy+4,15*d.s,0,7);ctx.arc(-22*d.s,cy+5,14*d.s,0,7);ctx.fill();
         }
         break;
       case 'cave':
-        if(d.v===0){ // stalactite
+        if(d.v===0){
           ctx.fillStyle='#0a2b21';ctx.beginPath();ctx.moveTo(-22*d.s,0);ctx.lineTo(22*d.s,0);ctx.lineTo(0,90*d.s);ctx.closePath();ctx.fill();
-        }else{ // glowing crystal
+        }else{
           var cy2=GY-14;
           ctx.fillStyle=d.v===1?'rgba(140,255,170,.9)':'rgba(90,220,255,.9)';
           ctx.beginPath();ctx.moveTo(0,cy2);ctx.lineTo(10*d.s,cy2-26*d.s);ctx.lineTo(0,cy2-40*d.s);ctx.lineTo(-10*d.s,cy2-26*d.s);ctx.closePath();ctx.fill();
         }
         break;
       case 'river':
-        if(d.v===0){ // reeds
+        if(d.v===0){
           ctx.strokeStyle='#5e7d3a';ctx.lineWidth=4;
           ctx.beginPath();ctx.moveTo(0,GY);ctx.quadraticCurveTo(6,GY-40*d.s,0,GY-70*d.s);ctx.stroke();
           ctx.fillStyle='#7a5230';rr(-5,GY-84*d.s,10,20*d.s,5);ctx.fill();
-        }else{ // cloud
+        }else{
           ctx.fillStyle='rgba(255,255,255,.75)';var cy3=50+d.y*110;
           ctx.beginPath();ctx.arc(0,cy3,18*d.s,0,7);ctx.arc(20*d.s,cy3+4,13*d.s,0,7);ctx.fill();
         }
         break;
       case 'garden':
-        if(d.v<2){ // big flower
+        if(d.v<2){
           var fy=GY-60*d.s;
           ctx.strokeStyle='#4e9b4e';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,GY);ctx.lineTo(0,fy);ctx.stroke();
           ctx.fillStyle=d.v===0?'#ff8fbf':'#ffd166';
@@ -675,46 +1079,98 @@ function drawDeco(){
         }
         break;
       case 'town':
-        if(d.v<2){ // little house
+        if(d.v<2){
           var hw2=44*d.s,hh2=64*d.s;
           ctx.fillStyle=d.v===0?'#b3452e':'#8a5a2b';ctx.fillRect(-hw2/2,GY-hh2,hw2,hh2);
           ctx.fillStyle='#5b3a1e';ctx.beginPath();ctx.moveTo(-hw2/2-8,GY-hh2);ctx.lineTo(hw2/2+8,GY-hh2);ctx.lineTo(0,GY-hh2-26*d.s);ctx.closePath();ctx.fill();
-          ctx.fillStyle='#ffd166';ctx.fillRect(-7,GY-hh2+12,14,14); // lantern window
+          ctx.fillStyle='#ffd166';ctx.fillRect(-7,GY-hh2+12,14,14);
         }else{
-          ctx.fillStyle='#ff6b6b';ctx.beginPath();ctx.arc(0,GY-110*d.s,10*d.s,0,7);ctx.fill(); // lantern
+          ctx.fillStyle='#ff6b6b';ctx.beginPath();ctx.arc(0,GY-110*d.s,10*d.s,0,7);ctx.fill();
           ctx.strokeStyle='#6b3a2a';ctx.beginPath();ctx.moveTo(0,GY-110*d.s-10);ctx.lineTo(0,GY-140*d.s);ctx.stroke();
         }
         break;
       case 'mountain':
-        if(d.v===0){ // far peak
+        if(d.v===0){
           ctx.fillStyle='rgba(255,255,255,.8)';
           ctx.beginPath();ctx.moveTo(-90*d.s,GY);ctx.lineTo(0,GY-170*d.s);ctx.lineTo(90*d.s,GY);ctx.closePath();ctx.fill();
-        }else{ // falling rice flake
+        }else{
           var fy2=((tGlobal*0.8+d.y*500)%(GY+40))-20;
           ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.ellipse(Math.sin(tGlobal*0.03+d.y*9)*14,fy2,4,6,0.4,0,7);ctx.fill();
         }
         break;
       case 'marsh':
-        if(d.v===0){ // cattail
+        if(d.v===0){
           ctx.strokeStyle='#556b2f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,GY);ctx.lineTo(3,GY-70*d.s);ctx.stroke();
           ctx.fillStyle='#6b4423';rr(-4,GY-92*d.s,10,24*d.s,5);ctx.fill();
-        }else{ // rising bubble
+        }else{
           var by=GY-((tGlobal*0.7+d.y*400)%260);
           ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=2;
           ctx.beginPath();ctx.arc(Math.sin(tGlobal*0.04+d.y*7)*10,by,6*d.s,0,7);ctx.stroke();
         }
         break;
+      case 'freezer':
+        if(d.v===0){ // icicles from ceiling
+          ctx.fillStyle='rgba(210,240,255,.85)';
+          ctx.beginPath();ctx.moveTo(-18*d.s,0);ctx.lineTo(18*d.s,0);ctx.lineTo(4*d.s,54*d.s);ctx.closePath();ctx.fill();
+          ctx.beginPath();ctx.moveTo(6*d.s,0);ctx.lineTo(30*d.s,0);ctx.lineTo(20*d.s,34*d.s);ctx.closePath();ctx.fill();
+        }else if(d.v===1){ // frost sparkle
+          var tw=0.5+0.5*Math.sin(tGlobal*0.06+d.y*9);
+          ctx.fillStyle='rgba(255,255,255,'+(0.3+0.5*tw)+')';
+          var sy2=60+d.y*300;
+          ctx.fillRect(-1.5,sy2-6*d.s,3,12*d.s);ctx.fillRect(-6*d.s,sy2-1.5,12*d.s,3);
+        }else{ // snow drift
+          ctx.fillStyle='rgba(240,250,255,.9)';
+          ctx.beginPath();ctx.ellipse(0,GY,34*d.s,12*d.s,0,Math.PI,0);ctx.fill();
+        }
+        break;
+      case 'night':
+        if(d.v===0){ // skyline silhouette
+          ctx.fillStyle='rgba(16,20,44,.9)';
+          ctx.fillRect(-38*d.s,GY-120*d.s,42*d.s,120*d.s);
+          ctx.fillRect(8*d.s,GY-84*d.s,34*d.s,84*d.s);
+          ctx.fillStyle='rgba(255,214,102,.8)';
+          for(var wy=0;wy<4;wy++){ctx.fillRect(-30*d.s,GY-104*d.s+wy*24*d.s,7,7);ctx.fillRect(16*d.s,GY-68*d.s+wy*18*d.s,6,6);}
+        }else if(d.v===1){ // star
+          var tw2=0.4+0.6*Math.abs(Math.sin(tGlobal*0.05+d.y*8));
+          ctx.fillStyle='rgba(255,255,255,'+tw2+')';
+          ctx.beginPath();ctx.arc(0,30+d.y*160,1.6+d.s,0,7);ctx.fill();
+        }else{ // lantern on a pole
+          ctx.strokeStyle='#3a2c28';ctx.lineWidth=4;
+          ctx.beginPath();ctx.moveTo(0,GY);ctx.lineTo(0,GY-96*d.s);ctx.lineTo(18*d.s,GY-96*d.s);ctx.stroke();
+          ctx.fillStyle='rgba(255,120,90,.28)';ctx.beginPath();ctx.arc(18*d.s,GY-80*d.s,20*d.s,0,7);ctx.fill();
+          ctx.fillStyle='#ff5e5e';ctx.beginPath();ctx.ellipse(18*d.s,GY-80*d.s,8*d.s,11*d.s,0,0,7);ctx.fill();
+          ctx.fillStyle='#e6a23c';ctx.fillRect(14*d.s,GY-94*d.s,8*d.s,4);
+        }
+        break;
+      case 'dining':
+        if(d.v===0){ // framed picture
+          var py=140+d.y*80;
+          ctx.fillStyle='#caa24d';ctx.fillRect(-26*d.s,py,52*d.s,40*d.s);
+          ctx.fillStyle='#efe3c8';ctx.fillRect(-20*d.s,py+6,40*d.s,28*d.s);
+          ctx.fillStyle='#b3452e';ctx.beginPath();ctx.arc(0,py+20*d.s,8*d.s,0,7);ctx.fill();
+        }else if(d.v===1){ // chandelier
+          ctx.strokeStyle='#3a2c28';ctx.lineWidth=3;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,44*d.s);ctx.stroke();
+          ctx.fillStyle='#8a6f3a';ctx.beginPath();ctx.arc(0,52*d.s,16*d.s,Math.PI,0);ctx.fill();
+          ctx.fillStyle='#ffd166';
+          ctx.fillRect(-16*d.s,40*d.s,5,10);ctx.fillRect(-2.5,36*d.s,5,10);ctx.fillRect(11*d.s,40*d.s,5,10);
+          ctx.fillStyle='rgba(255,214,102,.2)';ctx.beginPath();ctx.arc(0,50*d.s,30*d.s,0,7);ctx.fill();
+        }else{ // wainscot panel
+          ctx.fillStyle='rgba(0,0,0,.14)';ctx.fillRect(-30*d.s,GY-64,60*d.s,64);
+          ctx.strokeStyle='rgba(255,255,255,.08)';ctx.strokeRect(-24*d.s,GY-56,48*d.s,48);
+        }
+        break;
       case 'kitchen':
-        if(d.v===0){ // hanging pot
+        if(d.v===0){
           ctx.strokeStyle='#333';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,60*d.s);ctx.stroke();
           ctx.fillStyle='#95a5a6';rr(-22*d.s,60*d.s,44*d.s,26*d.s,6);ctx.fill();
           ctx.fillStyle='#7f8c8d';ctx.fillRect(-26*d.s,56*d.s,52*d.s,7);
-        }else if(d.v===1){ // shelf w/ jars
+        }else if(d.v===1){
           ctx.fillStyle='#6b4423';ctx.fillRect(-40*d.s,150,80*d.s,8);
           ctx.fillStyle='#c0392b';rr(-28*d.s,126,16,24,4);ctx.fill();
           ctx.fillStyle='#27ae60';rr(-4,122,16,28,4);ctx.fill();
           ctx.fillStyle='#f39c12';rr(18*d.s,130,14,20,4);ctx.fill();
-        }else{ // steam
+        }else{
           var sy=GY-((tGlobal*0.5+d.y*300)%230);
           ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=5;
           ctx.beginPath();ctx.moveTo(0,sy+30);ctx.quadraticCurveTo(10,sy+15,0,sy);ctx.stroke();
@@ -738,15 +1194,18 @@ function drawSolids(){
   for(i=0;i<level.solids.length;i++){s=level.solids[i];
     var x=s.x-camX;if(x+s.w<-20||x>W+20)continue;
     if(s.kind==='ground'){
-      ctx.fillStyle=theme.ground;ctx.fillRect(x,s.y,s.w,H-s.y);
+      var gg=ctx.createLinearGradient(0,s.y,0,H);
+      gg.addColorStop(0,theme.ground);gg.addColorStop(1,shade(theme.ground,-0.25));
+      ctx.fillStyle=gg;ctx.fillRect(x,s.y,s.w,H-s.y);
       ctx.fillStyle=theme.top;ctx.fillRect(x,s.y,s.w,12);
       ctx.fillStyle='rgba(0,0,0,.08)';
       for(var gx=Math.floor(x/40)*40-x%40;gx<s.w;gx+=40){if(gx>=0)ctx.fillRect(x+gx,s.y+26,20,8);}
-    }else{ // crate
+    }else{
       ctx.fillStyle=theme.crate;rr(x+2,s.y+2,s.w-4,s.h-4,6);ctx.fill();
       ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=3;rr(x+2,s.y+2,s.w-4,s.h-4,6);ctx.stroke();
       ctx.beginPath();ctx.moveTo(x+6,s.y+6);ctx.lineTo(x+s.w-6,s.y+s.h-6);
       ctx.moveTo(x+s.w-6,s.y+6);ctx.lineTo(x+6,s.y+s.h-6);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(x+4,s.y+3,s.w-8,3);
     }
   }
   for(i=0;i<level.oneways.length;i++){s=level.oneways[i];
@@ -754,6 +1213,18 @@ function drawSolids(){
     ctx.fillStyle=theme.plat;rr(x2,s.y,s.w,s.h,7);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.35)';rr(x2,s.y,s.w,5,3);ctx.fill();
   }
+  for(i=0;i<level.movers.length;i++){s=level.movers[i];
+    var x3=s.x-camX;if(x3+s.w<-30||x3>W+30)continue;
+    ctx.fillStyle=theme.plat;rr(x3,s.y,s.w,s.h,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.35)';rr(x3,s.y,s.w,5,3);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.35)';
+    ctx.beginPath();ctx.arc(x3+10,s.y+9,2.6,0,7);ctx.arc(x3+s.w-10,s.y+9,2.6,0,7);ctx.fill();
+  }
+}
+function shade(hex,amt){
+  var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  r=clamp(Math.round(r*(1+amt)),0,255);g=clamp(Math.round(g*(1+amt)),0,255);b=clamp(Math.round(b*(1+amt)),0,255);
+  return 'rgb('+r+','+g+','+b+')';
 }
 function drawSprings(){
   for(var i=0;i<level.springs.length;i++){var s=level.springs[i];
@@ -764,6 +1235,22 @@ function drawSprings(){
     ctx.beginPath();
     ctx.moveTo(x+6,s.y+s.h-3);ctx.lineTo(x+s.w/2,s.y+comp+3);ctx.lineTo(x+s.w-6,s.y+s.h-3);
     ctx.stroke();
+  }
+}
+function drawSpikes(){
+  for(var i=0;i<level.spikes.length;i++){var s=level.spikes[i];
+    var x=s.x-camX;if(x+s.w<-20||x>W+20)continue;
+    var ice=theme.ice;
+    ctx.fillStyle=ice?'#d6eef8':'#aab4bd';
+    ctx.strokeStyle=ice?'#9cc9de':'#7f8a94';
+    ctx.lineWidth=2;
+    for(var sx=0;sx<s.w;sx+=16){
+      ctx.beginPath();
+      ctx.moveTo(x+sx,GY);ctx.lineTo(x+sx+8,GY-16);ctx.lineTo(x+sx+16,GY);ctx.closePath();
+      ctx.fill();ctx.stroke();
+    }
+    ctx.fillStyle=ice?'#b9dcec':'#8a949e';
+    ctx.fillRect(x-2,GY-3,s.w+4,3);
   }
 }
 function drawCheckpoint(){
@@ -787,78 +1274,133 @@ function drawRice(){
 }
 function drawGoal(){
   var x=level.goal-camX;if(x<-80||x>W+80)return;
-  if(!level.goalOpen){ // locked: faint outline
-    ctx.globalAlpha=0.25;
-  }
+  if(!level.goalOpen){ctx.globalAlpha=0.25;}
   var bob=Math.sin(tGlobal*0.06)*4;
   var y=GY+bob;
-  // goody bag
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(x,GY+4,34,7,0,0,7);ctx.fill();
   ctx.fillStyle='#a4653a';
   ctx.beginPath();ctx.moveTo(x-30,y);ctx.quadraticCurveTo(x-38,y-46,x-12,y-56);
   ctx.lineTo(x+12,y-56);ctx.quadraticCurveTo(x+38,y-46,x+30,y);ctx.closePath();ctx.fill();
   ctx.strokeStyle='#6b3a1e';ctx.lineWidth=3;ctx.stroke();
-  // tie
   ctx.fillStyle='#ffd700';rr(x-14,y-62,28,10,5);ctx.fill();
   ctx.fillStyle='#8a5a2b';
   ctx.beginPath();ctx.arc(x-10,y-68,6,0,7);ctx.arc(x+10,y-68,6,0,7);ctx.fill();
-  // question mark
   ctx.fillStyle='#ffd700';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
   ctx.fillText('?',x,y-16);
-  // sparkle
   if(level.goalOpen&&tGlobal%30<15){
     ctx.fillStyle='rgba(255,255,180,.9)';
     ctx.beginPath();ctx.arc(x+26,y-58,3,0,7);ctx.arc(x-30,y-30,2.5,0,7);ctx.fill();
   }
   ctx.globalAlpha=1;
 }
+function drawFork(f){
+  var x=f.x-camX;if(x<-30||x>W+30)return;
+  ctx.save();ctx.translate(x,f.y);
+  if(f.stuck>0){ctx.rotate(-1.2);ctx.globalAlpha=Math.min(1,f.stuck/12);}
+  else ctx.rotate(Math.atan2(f.vy,f.vx));
+  ctx.strokeStyle='#c8d0d8';ctx.lineWidth=3.4;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(6,0);ctx.stroke();
+  ctx.lineWidth=2.2;
+  ctx.beginPath();
+  ctx.moveTo(6,-4);ctx.lineTo(12,-4);ctx.moveTo(6,0);ctx.lineTo(13,0);ctx.moveTo(6,4);ctx.lineTo(12,4);
+  ctx.moveTo(6,-4);ctx.lineTo(6,4);
+  ctx.stroke();
+  ctx.restore();
+}
 function drawEnemy(e){
-  var x=e.x-camX;if(x<-80||x>W+80)return;
+  var x=e.x-camX;if(x<-90||x>W+90)return;
   if(e.dead)return;
   var sc=e.big?1.7:1;
+  // shadow
+  ctx.fillStyle='rgba(0,0,0,.18)';
+  ctx.beginPath();ctx.ellipse(x,GY+3,20*sc,5*sc,0,0,7);ctx.fill();
   ctx.save();ctx.translate(x,e.y+e.h/2);
   if(e.squash>0){ctx.scale(sc,sc*0.3);}else{ctx.scale(sc*(e.dir<0?-1:1),sc);}
   if(e.flash>0&&(e.flash%8<4))ctx.globalAlpha=0.4;
   var walk=Math.sin(e.phase)*5;
+  var skin='#f1c27d';
+  if(e.type==='chaser'&&e.st==='dash')ctx.transform(1,0,-0.18,1,0,0); // lean forward
   // legs
-  ctx.fillStyle='#31507d';
-  ctx.fillRect(-11,-6+0,8,20+walk*0.4);
+  ctx.fillStyle=e.type==='netter'?'#4a6b31':'#31507d';
+  ctx.fillRect(-11,-6,8,20+walk*0.4);
   ctx.fillRect(3,-6,8,20-walk*0.4);
-  // body / apron
-  ctx.fillStyle=e.big?'#c0392b':'#e67e22';
+  // body
+  if(e.big){ctx.fillStyle='#c0392b';}
+  else if(e.type==='chef'){ctx.fillStyle='#e67e22';}
+  else if(e.type==='netter'){ctx.fillStyle='#57a05a';}
+  else if(e.type==='tosser'){ctx.fillStyle='#3d8bfd';}
+  else {ctx.fillStyle='#3a3a44';}
   rr(-14,-30,28,28,7);ctx.fill();
-  ctx.fillStyle='#fff';rr(-9,-26,18,20,4);ctx.fill();
-  // arms + fork
-  ctx.strokeStyle='#f1c27d';ctx.lineWidth=5;
-  ctx.beginPath();ctx.moveTo(12,-24);ctx.lineTo(22,-16);ctx.stroke();
-  ctx.strokeStyle='#95a5a6';ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(22,-16);ctx.lineTo(30,-24);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(27,-23);ctx.lineTo(25,-28);ctx.moveTo(30,-24);ctx.lineTo(30,-30);ctx.moveTo(32,-23);ctx.lineTo(34,-28);ctx.stroke();
+  if(e.type==='chef'||e.big){ctx.fillStyle='#fff';rr(-9,-26,18,20,4);ctx.fill();}
+  if(e.type==='tosser'){ctx.fillStyle='#fff';rr(-9,-26,18,14,4);ctx.fill();}
+  if(e.type==='chaser'){ctx.fillStyle='#fff';rr(-7,-28,14,16,3);ctx.fill();
+    ctx.fillStyle='#c0392b';ctx.beginPath();ctx.arc(0,-24,3,0,7);ctx.fill();} // bowtie
+  // arms + tool
+  ctx.strokeStyle=skin;ctx.lineWidth=5;ctx.lineCap='round';
+  if(e.type==='tosser'&&e.wind>0){ // arm raised, about to throw
+    ctx.beginPath();ctx.moveTo(10,-24);ctx.lineTo(18,-38);ctx.stroke();
+    ctx.save();ctx.translate(20,-42);ctx.rotate(-0.7);
+    ctx.strokeStyle='#c8d0d8';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(6,0);ctx.stroke();
+    ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(6,-3);ctx.lineTo(11,-3);ctx.moveTo(6,0);ctx.lineTo(12,0);ctx.moveTo(6,3);ctx.lineTo(11,3);ctx.moveTo(6,-3);ctx.lineTo(6,3);ctx.stroke();
+    ctx.restore();
+  }else if(e.type==='netter'){ // holds a net
+    ctx.beginPath();ctx.moveTo(12,-24);ctx.lineTo(20,-18);ctx.stroke();
+    ctx.strokeStyle='#8a5a2b';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(20,-18);ctx.lineTo(30,-34);ctx.stroke();
+    ctx.strokeStyle='#ddd';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(33,-40,8,0,7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(27,-44);ctx.lineTo(39,-36);ctx.moveTo(27,-36);ctx.lineTo(39,-44);ctx.stroke();
+  }else{ // fork in hand
+    ctx.beginPath();ctx.moveTo(12,-24);ctx.lineTo(22,-16);ctx.stroke();
+    ctx.strokeStyle='#95a5a6';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(22,-16);ctx.lineTo(30,-24);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(27,-23);ctx.lineTo(25,-28);ctx.moveTo(30,-24);ctx.lineTo(30,-30);ctx.moveTo(32,-23);ctx.lineTo(34,-28);ctx.stroke();
+  }
   // head
-  ctx.fillStyle='#f1c27d';ctx.beginPath();ctx.arc(0,-40,11,0,7);ctx.fill();
-  // hungry eyes + mouth
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-40,11,0,7);ctx.fill();
   ctx.fillStyle='#222';
   ctx.beginPath();ctx.arc(3,-42,2,0,7);ctx.arc(9,-42,2,0,7);ctx.fill();
   ctx.beginPath();ctx.arc(6,-35,3.4,0,Math.PI);ctx.fill();
-  // chef hat
-  ctx.fillStyle='#fff';
-  rr(-9,-56,18,8,3);ctx.fill();
-  ctx.beginPath();ctx.arc(-5,-58,6,0,7);ctx.arc(1,-61,7,0,7);ctx.arc(7,-58,6,0,7);ctx.fill();
-  if(e.big){ctx.fillStyle='#c0392b';ctx.fillRect(-9,-52,18,4);}
+  // headwear per type
+  if(e.type==='chef'||e.big){
+    ctx.fillStyle='#fff';
+    rr(-9,-56,18,8,3);ctx.fill();
+    ctx.beginPath();ctx.arc(-5,-58,6,0,7);ctx.arc(1,-61,7,0,7);ctx.arc(7,-58,6,0,7);ctx.fill();
+    if(e.big){ctx.fillStyle='#c0392b';ctx.fillRect(-9,-52,18,4);}
+  }else if(e.type==='netter'){ // backwards cap
+    ctx.fillStyle='#c0392b';
+    ctx.beginPath();ctx.arc(0,-46,10,Math.PI,0);ctx.fill();
+    ctx.fillRect(-14,-48,8,5);
+  }else if(e.type==='tosser'){ // paper hat
+    ctx.fillStyle='#eef2f5';
+    ctx.beginPath();ctx.moveTo(-9,-48);ctx.lineTo(9,-48);ctx.lineTo(5,-58);ctx.lineTo(-5,-58);ctx.closePath();ctx.fill();
+  }else{ // chaser: slick hair
+    ctx.fillStyle='#3a2c1e';
+    ctx.beginPath();ctx.arc(0,-45,10.4,Math.PI*1.05,Math.PI*1.95);ctx.fill();
+  }
   ctx.restore();
-  // boss hp pips
+  // chaser telegraph
+  if(e.type==='chaser'&&e.st==='wind'){
+    ctx.fillStyle='#ffd166';
+    ctx.font='bold 24px sans-serif';ctx.textAlign='center';
+    ctx.fillText('!',x,e.y-e.h/2-16);
+  }
+  // boss health + name
   if(e.big&&e.squash<=0){
-    ctx.textAlign='center';ctx.font='16px sans-serif';
-    var pips='';for(var i2=0;i2<3;i2++)pips+=(i2<e.hp)?'❤️':'🖤';
-    ctx.fillText(pips,x,e.y-e.h/2-14);
-    ctx.font='bold 13px sans-serif';ctx.fillStyle='#fff';
-    ctx.fillText('HEAD CHEF GOBBLE',x,e.y-e.h/2-32);
+    for(var i2=0;i2<3;i2++)drawHeart(x-24+i2*24,e.y-e.h/2-20,9,i2<e.hp);
+    ctx.font='bold 13px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';
+    ctx.fillText('HEAD CHEF GOBBLE',x,e.y-e.h/2-38);
   }
 }
 function drawPlayer(){
   var p=player;
   var x=p.x-camX,y=p.y;
-  if(p.inv>0&&(p.inv%8<4))return; // flash while invulnerable
-  // speed lines
+  if(p.inv>0&&(p.inv%8<4))return;
+  if(p.onGround){
+    ctx.fillStyle='rgba(0,0,0,.18)';
+    ctx.beginPath();ctx.ellipse(x,GY+4,22,5.5,0,0,7);ctx.fill();
+  }
   if(Math.abs(p.vx)>7){
     ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;
     for(var i=0;i<3;i++){
@@ -868,33 +1410,28 @@ function drawPlayer(){
   ctx.save();ctx.translate(x,y);
   var sq=p.squash;
   ctx.scale(1+sq*-0.6,1+sq);
-  // rolling body — asymmetric details make the rotation clearly visible
   ctx.save();ctx.rotate(p.rot);
-  ctx.fillStyle='#2b2b2b';ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill(); // nori
-  // nori seam flap (the wrap overlap — a clear rolling marker on the rim)
+  ctx.fillStyle='#2b2b2b';ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();
   ctx.fillStyle='#131313';
   ctx.beginPath();ctx.arc(0,0,24,-0.22,0.22);ctx.arc(0,0,18.5,0.22,-0.22,true);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#fffdf5';ctx.beginPath();ctx.arc(0,0,18.5,0,7);ctx.fill(); // rice
-  // sesame seeds around the rice ring (rotate with the roll)
+  ctx.fillStyle='#fffdf5';ctx.beginPath();ctx.arc(0,0,18.5,0,7);ctx.fill();
   for(var g2=0;g2<8;g2++){var a2=g2*Math.PI/4+0.4;
     ctx.fillStyle=g2%2?'#d9c48e':'#c4a96a';
     ctx.beginPath();ctx.ellipse(Math.cos(a2)*14.5,Math.sin(a2)*14.5,2.8,1.6,a2,0,7);ctx.fill();}
-  // chunky fillings, placed off-center so the tumble reads
-  ctx.fillStyle='#ff8c69';ctx.beginPath();ctx.arc(4.5,-4,5.5,0,7);ctx.fill();   // salmon
-  ctx.fillStyle='#57a05a';ctx.beginPath();ctx.arc(-7,3.5,4.4,0,7);ctx.fill();   // cucumber
-  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(2.5,8,4,0,7);ctx.fill();      // tamago
-  ctx.fillStyle='#a3c26a';ctx.beginPath();ctx.arc(-4,-8.5,3.8,0,7);ctx.fill();  // avocado
+  ctx.fillStyle='#ff8c69';ctx.beginPath();ctx.arc(4.5,-4,5.5,0,7);ctx.fill();
+  ctx.fillStyle='#57a05a';ctx.beginPath();ctx.arc(-7,3.5,4.4,0,7);ctx.fill();
+  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(2.5,8,4,0,7);ctx.fill();
+  ctx.fillStyle='#a3c26a';ctx.beginPath();ctx.arc(-4,-8.5,3.8,0,7);ctx.fill();
   ctx.restore();
-  // face (doesn't rotate — stays cute)
   var fx=p.face*3;
   ctx.fillStyle='#fff';
   ctx.beginPath();ctx.arc(-6+fx,-5.5,5.4,0,7);ctx.arc(7+fx,-5.5,5.4,0,7);ctx.fill();
   ctx.fillStyle='#222';
   ctx.beginPath();ctx.arc(-5+fx+p.face,-5.5,2.5,0,7);ctx.arc(8+fx+p.face,-5.5,2.5,0,7);ctx.fill();
   ctx.strokeStyle='#222';ctx.lineWidth=2.4;
-  ctx.beginPath();ctx.arc(1+fx,4,5.2,0.15*Math.PI,0.85*Math.PI);ctx.stroke(); // smile
+  ctx.beginPath();ctx.arc(1+fx,4,5.2,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
   ctx.fillStyle='rgba(255,120,120,.55)';
-  ctx.beginPath();ctx.arc(-13+fx,1.5,3,0,7);ctx.arc(15+fx,1.5,3,0,7);ctx.fill(); // blush
+  ctx.beginPath();ctx.arc(-13+fx,1.5,3,0,7);ctx.arc(15+fx,1.5,3,0,7);ctx.fill();
   ctx.restore();
 }
 function drawParticles(){
@@ -911,14 +1448,14 @@ function drawParticles(){
     }else if(pt.type==='spark'){
       ctx.fillStyle='rgba(255,255,160,'+al+')';
       ctx.beginPath();ctx.arc(x,pt.y,2.6,0,7);ctx.fill();
-    }else{ // pop
+    }else{
       ctx.fillStyle='rgba(255,110,110,'+al+')';
       ctx.beginPath();ctx.arc(x,pt.y,3,0,7);ctx.fill();
     }
   }
 }
 function render(){
-  if(!level){ // title backdrop
+  if(!level){
     ctx.fillStyle='#63b8ff';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#ffe29a';ctx.fillRect(0,GY,W,H-GY);
     return;
@@ -928,13 +1465,16 @@ function render(){
   drawLiquid();
   drawSolids();
   drawSprings();
+  drawSpikes();
   drawCheckpoint();
   drawRice();
   drawGoal();
-  for(var i=0;i<level.enemies.length;i++)drawEnemy(level.enemies[i]);
+  var i;
+  for(i=0;i<level.enemies.length;i++)drawEnemy(level.enemies[i]);
+  for(i=0;i<forks.length;i++)drawFork(forks[i]);
   drawPlayer();
   drawParticles();
-  if(theme.dark){ // soft vignette for dark themes
+  if(theme.dark){
     ctx.fillStyle='rgba(0,0,20,.12)';ctx.fillRect(0,0,W,H);
   }
 }
@@ -956,7 +1496,9 @@ requestAnimationFrame(frame);
 setInterval(function(){if(performance.now()-lastFrame>100)tick();},50);
 
 // debug handle (used for testing)
-window.__game={get level(){return level;},get player(){return player;},loadLevel:loadLevel,get state(){return state;},set state(s){state=s;},step:step,render:render};
+window.__game={get level(){return level;},get player(){return player;},loadLevel:loadLevel,
+  get state(){return state;},set state(s){state=s;},step:step,render:render,
+  get forks(){return forks;},showCutscene:showCutscene};
 
 showTitle();
 })();
